@@ -1,0 +1,3434 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="الموقع الرسمي للمندوبية الإقليمية للصحة والحماية الاجتماعية - كلميم - المملكة المغربية">
+<meta name="keywords" content="مندوبية الصحة كلميم, santé Guelmim, délégation santé, صحة, Maroc, Guelmim">
+<meta property="og:title" content="المندوبية الإقليمية للصحة والحماية الاجتماعية - كلميم">
+<meta property="og:description" content="الموقع الرسمي للمندوبية الإقليمية للصحة والحماية الاجتماعية بإقليم كلميم">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<title>المندوبية الإقليمية للصحة والحماية الاجتماعية - كلميم</title>
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;900&family=Tajawal:wght@300;400;500;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+/* ============================================================
+   CSS VARIABLES & RESET
+   ============================================================ */
+:root {
+  --primary: #0057B8;
+  --primary-light: #1a6fd4;
+  --primary-dark: #003d82;
+  --sky: #38BDF8;
+  --sky-light: #7DD3FC;
+  --navy: #0A1628;
+  --navy-2: #0F2040;
+  --green: #10B981;
+  --green-light: #34D399;
+  --white: #FFFFFF;
+  --gray-50: #F8FAFC;
+  --gray-100: #F1F5F9;
+  --gray-200: #E2E8F0;
+  --gray-300: #CBD5E1;
+  --gray-500: #64748B;
+  --gray-700: #334155;
+  --gray-900: #0F172A;
+  --gold: #F59E0B;
+  --red: #EF4444;
+
+  --grad-primary: linear-gradient(135deg, #0057B8 0%, #1a6fd4 50%, #38BDF8 100%);
+  --grad-hero: linear-gradient(135deg, #0A1628 0%, #0057B8 40%, #0F2040 100%);
+  --grad-card: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.05) 100%);
+  --grad-green: linear-gradient(135deg, #10B981, #34D399);
+  --grad-gold: linear-gradient(135deg, #F59E0B, #FBBF24);
+
+  --shadow-sm: 0 2px 8px rgba(0,87,184,0.08);
+  --shadow-md: 0 8px 32px rgba(0,87,184,0.12);
+  --shadow-lg: 0 20px 60px rgba(0,87,184,0.15);
+  --shadow-xl: 0 32px 80px rgba(0,87,184,0.2);
+
+  --glass: rgba(255,255,255,0.08);
+  --glass-border: rgba(255,255,255,0.15);
+  --blur: blur(20px);
+
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-full: 9999px;
+
+  --font-ar: 'Cairo', 'Tajawal', sans-serif;
+  --font-en: 'Inter', sans-serif;
+  --transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* Dark Mode */
+[data-theme="dark"] {
+  --white: #0A1628;
+  --gray-50: #0F2040;
+  --gray-100: #162035;
+  --gray-200: #1E2D45;
+  --gray-300: #2A3D58;
+  --gray-500: #8CA3BF;
+  --gray-700: #B8CEDE;
+  --gray-900: #E8F0F8;
+  --navy: #FFFFFF;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: var(--font-ar);
+  background: var(--white);
+  color: var(--gray-900);
+  overflow-x: hidden;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* ============================================================
+   PAGE LOADER
+   ============================================================ */
+#loader {
+  position: fixed; inset: 0;
+  background: var(--navy-2);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  z-index: 9999;
+  transition: opacity 0.5s, visibility 0.5s;
+}
+#loader.hidden { opacity: 0; visibility: hidden; }
+.loader-logo {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: var(--grad-primary);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2rem; color: white;
+  animation: pulse-loader 1.5s ease-in-out infinite;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 0 40px rgba(56,189,248,0.4);
+}
+.loader-bar {
+  width: 200px; height: 3px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 99px; overflow: hidden;
+}
+.loader-progress {
+  height: 100%;
+  background: var(--grad-primary);
+  border-radius: 99px;
+  animation: loading 2s ease-in-out forwards;
+}
+.loader-text {
+  color: rgba(255,255,255,0.7);
+  font-size: 0.85rem;
+  margin-top: 1rem;
+  letter-spacing: 0.05em;
+}
+@keyframes loading { from { width: 0; } to { width: 100%; } }
+@keyframes pulse-loader {
+  0%,100% { transform: scale(1); box-shadow: 0 0 40px rgba(56,189,248,0.4); }
+  50% { transform: scale(1.1); box-shadow: 0 0 60px rgba(56,189,248,0.7); }
+}
+
+/* ============================================================
+   SCROLL PROGRESS
+   ============================================================ */
+#scroll-progress {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--grad-primary);
+  transform-origin: left;
+  transform: scaleX(0);
+  z-index: 10000;
+  transition: transform 0.1s linear;
+}
+
+/* ============================================================
+   CUSTOM CURSOR
+   ============================================================ */
+.cursor {
+  width: 12px; height: 12px;
+  background: var(--primary);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9998;
+  transition: transform 0.15s, opacity 0.15s;
+  mix-blend-mode: multiply;
+}
+.cursor-follower {
+  width: 36px; height: 36px;
+  border: 2px solid var(--primary);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9997;
+  transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.3s;
+  opacity: 0.4;
+}
+
+/* ============================================================
+   NAVBAR
+   ============================================================ */
+#navbar {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 1000;
+  transition: var(--transition);
+  padding: 0.75rem 0;
+}
+#navbar.scrolled {
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  box-shadow: 0 4px 30px rgba(0,0,0,0.08);
+  border-bottom: 1px solid rgba(0,87,184,0.08);
+}
+[data-theme="dark"] #navbar.scrolled {
+  background: rgba(10,22,40,0.92);
+}
+.nav-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 0.75rem;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.nav-logo-icon {
+  width: 48px; height: 48px;
+  background: var(--grad-primary);
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; color: white;
+  box-shadow: var(--shadow-sm);
+}
+.nav-logo-text { line-height: 1.2; }
+.nav-logo-ar {
+  font-size: 0.85rem; font-weight: 700;
+  color: var(--primary);
+  display: block;
+}
+.nav-logo-fr {
+  font-size: 0.65rem; color: var(--gray-500);
+  display: block;
+  font-family: var(--font-en);
+}
+.nav-links {
+  display: flex; align-items: center; gap: 0.25rem;
+  list-style: none;
+}
+.nav-links a {
+  padding: 0.5rem 0.85rem;
+  text-decoration: none;
+  color: var(--gray-700);
+  font-size: 0.88rem; font-weight: 500;
+  border-radius: var(--radius-sm);
+  transition: var(--transition);
+  white-space: nowrap;
+}
+#navbar:not(.scrolled) .nav-links a { color: rgba(255,255,255,0.9); }
+.nav-links a:hover,
+.nav-links a.active {
+  background: var(--primary);
+  color: white;
+}
+.nav-actions {
+  display: flex; align-items: center; gap: 0.5rem;
+  flex-shrink: 0;
+}
+.nav-btn {
+  width: 38px; height: 38px;
+  border: none; cursor: pointer;
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  transition: var(--transition);
+  font-size: 0.9rem;
+  background: rgba(255,255,255,0.15);
+  color: white;
+  backdrop-filter: blur(8px);
+}
+#navbar.scrolled .nav-btn {
+  background: var(--gray-100);
+  color: var(--gray-700);
+}
+.nav-btn:hover { background: var(--primary); color: white; transform: translateY(-1px); }
+.lang-btn {
+  padding: 0.4rem 0.8rem;
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: var(--radius-full);
+  font-size: 0.78rem; font-weight: 600;
+  cursor: pointer;
+  background: transparent;
+  color: white;
+  transition: var(--transition);
+  letter-spacing: 0.05em;
+}
+#navbar.scrolled .lang-btn {
+  border-color: var(--gray-300);
+  color: var(--primary);
+}
+.lang-btn:hover { background: var(--primary); color: white; border-color: var(--primary); }
+.hamburger {
+  display: none;
+  flex-direction: column; gap: 5px;
+  cursor: pointer; padding: 8px;
+  background: none; border: none;
+}
+.hamburger span {
+  display: block; width: 22px; height: 2px;
+  background: white;
+  border-radius: 2px;
+  transition: var(--transition);
+}
+#navbar.scrolled .hamburger span { background: var(--gray-700); }
+
+/* ============================================================
+   MOBILE NAV
+   ============================================================ */
+#mobile-nav {
+  position: fixed; inset: 0;
+  background: rgba(10,22,40,0.97);
+  backdrop-filter: var(--blur);
+  z-index: 999;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 0.5rem;
+  opacity: 0; visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+#mobile-nav.open { opacity: 1; visibility: visible; }
+#mobile-nav a {
+  color: white; text-decoration: none;
+  font-size: 1.4rem; font-weight: 600;
+  padding: 0.75rem 2rem;
+  border-radius: var(--radius-full);
+  transition: var(--transition);
+}
+#mobile-nav a:hover { background: var(--primary); }
+.mobile-close {
+  position: absolute; top: 1.5rem; left: 1.5rem;
+  background: none; border: none; color: white;
+  font-size: 1.5rem; cursor: pointer;
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+#hero {
+  min-height: 100vh;
+  background: var(--grad-hero);
+  position: relative;
+  overflow: hidden;
+  display: flex; align-items: center;
+}
+.hero-particles {
+  position: absolute; inset: 0;
+  overflow: hidden;
+}
+.hero-particles canvas {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+}
+.hero-shapes {
+  position: absolute; inset: 0; pointer-events: none;
+}
+.shape {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.05;
+  animation: float-shape 8s ease-in-out infinite;
+}
+.shape-1 {
+  width: 600px; height: 600px;
+  background: var(--sky);
+  top: -200px; left: -200px;
+  animation-delay: 0s;
+}
+.shape-2 {
+  width: 400px; height: 400px;
+  background: var(--primary-light);
+  bottom: -100px; right: -100px;
+  animation-delay: 2s;
+}
+.shape-3 {
+  width: 250px; height: 250px;
+  background: var(--green);
+  top: 40%; right: 15%;
+  animation-delay: 4s;
+}
+@keyframes float-shape {
+  0%,100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-30px) rotate(10deg); }
+}
+.hero-grid-overlay {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.hero-content {
+  position: relative; z-index: 2;
+  max-width: 1400px; margin: 0 auto;
+  padding: 8rem 2rem 4rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem; align-items: center;
+  width: 100%;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: rgba(56,189,248,0.15);
+  border: 1px solid rgba(56,189,248,0.3);
+  color: var(--sky-light);
+  padding: 0.4rem 1rem;
+  border-radius: var(--radius-full);
+  font-size: 0.78rem; font-weight: 600;
+  margin-bottom: 1.5rem;
+  backdrop-filter: blur(8px);
+}
+.hero-badge i { color: var(--sky); }
+.hero-title {
+  font-size: clamp(1.8rem, 4vw, 3.2rem);
+  font-weight: 900;
+  color: white;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+.hero-title span {
+  background: linear-gradient(135deg, var(--sky), var(--sky-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-subtitle {
+  font-size: 1rem; color: rgba(255,255,255,0.7);
+  line-height: 1.8; margin-bottom: 2rem;
+  max-width: 500px;
+}
+.hero-buttons {
+  display: flex; gap: 1rem; flex-wrap: wrap;
+}
+.btn-primary-hero {
+  padding: 0.85rem 2rem;
+  background: var(--grad-primary);
+  color: white;
+  border: none; cursor: pointer;
+  border-radius: var(--radius-full);
+  font-size: 0.95rem; font-weight: 600;
+  font-family: var(--font-ar);
+  display: flex; align-items: center; gap: 0.5rem;
+  transition: var(--transition);
+  box-shadow: 0 8px 30px rgba(0,87,184,0.4);
+  text-decoration: none;
+  position: relative; overflow: hidden;
+}
+.btn-primary-hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: rgba(255,255,255,0.1);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.btn-primary-hero:hover::before { opacity: 1; }
+.btn-primary-hero:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0,87,184,0.5); }
+.btn-outline-hero {
+  padding: 0.85rem 2rem;
+  background: transparent;
+  color: white;
+  border: 1px solid rgba(255,255,255,0.3);
+  cursor: pointer;
+  border-radius: var(--radius-full);
+  font-size: 0.95rem; font-weight: 600;
+  font-family: var(--font-ar);
+  display: flex; align-items: center; gap: 0.5rem;
+  transition: var(--transition);
+  text-decoration: none;
+  backdrop-filter: blur(8px);
+}
+.btn-outline-hero:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: rgba(255,255,255,0.5);
+  transform: translateY(-2px);
+}
+.hero-stats {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1rem; margin-top: 3rem;
+}
+.hero-stat {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1rem;
+  text-align: center;
+  backdrop-filter: blur(8px);
+  transition: var(--transition);
+}
+.hero-stat:hover {
+  background: rgba(255,255,255,0.1);
+  transform: translateY(-3px);
+}
+.hero-stat-num {
+  font-size: 2rem; font-weight: 900;
+  color: var(--sky);
+  display: block;
+}
+.hero-stat-label {
+  font-size: 0.75rem; color: rgba(255,255,255,0.6);
+  display: block; margin-top: 0.25rem;
+}
+.hero-visual {
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+}
+.hero-card-main {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius-xl);
+  padding: 2.5rem;
+  backdrop-filter: blur(20px);
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.3);
+}
+.hero-card-icon {
+  width: 64px; height: 64px;
+  background: var(--grad-primary);
+  border-radius: var(--radius-md);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.8rem; color: white;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 8px 24px rgba(0,87,184,0.4);
+}
+.hero-card-title {
+  color: white; font-size: 1.3rem; font-weight: 700;
+  margin-bottom: 1.5rem;
+}
+.hero-service-list { list-style: none; }
+.hero-service-list li {
+  display: flex; align-items: center; gap: 0.75rem;
+  color: rgba(255,255,255,0.8); font-size: 0.9rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.hero-service-list li:last-child { border-bottom: none; }
+.hero-service-list li i { color: var(--green-light); flex-shrink: 0; }
+.float-card {
+  position: absolute;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: var(--radius-md);
+  padding: 0.8rem 1.2rem;
+  backdrop-filter: blur(12px);
+  display: flex; align-items: center; gap: 0.6rem;
+  color: white; font-size: 0.8rem; font-weight: 600;
+  animation: float-card 6s ease-in-out infinite;
+  white-space: nowrap;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+}
+.float-card-1 { bottom: -1rem; left: -2rem; animation-delay: 0s; }
+.float-card-2 { top: 1rem; left: -2rem; animation-delay: 3s; }
+.float-card i { color: var(--sky); font-size: 1rem; }
+@keyframes float-card {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.hero-scroll {
+  position: absolute; bottom: 2rem; left: 50%;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column;
+  align-items: center; gap: 0.5rem;
+  color: rgba(255,255,255,0.5); font-size: 0.75rem;
+  animation: bounce-scroll 2s ease-in-out infinite;
+  cursor: pointer; z-index: 2;
+}
+.hero-scroll i { font-size: 1.2rem; }
+@keyframes bounce-scroll {
+  0%,100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(8px); }
+}
+
+/* ============================================================
+   TYPING EFFECT
+   ============================================================ */
+.typing-text { border-left: 3px solid var(--sky); padding-left: 0.3rem; }
+
+/* ============================================================
+   SECTION COMMONS
+   ============================================================ */
+.section {
+  padding: 6rem 0;
+}
+.section-alt { background: var(--gray-50); }
+[data-theme="dark"] .section-alt { background: var(--gray-100); }
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+.section-header { text-align: center; margin-bottom: 4rem; }
+.section-badge {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: rgba(0,87,184,0.08);
+  color: var(--primary);
+  padding: 0.4rem 1rem;
+  border-radius: var(--radius-full);
+  font-size: 0.8rem; font-weight: 700;
+  margin-bottom: 1rem;
+  border: 1px solid rgba(0,87,184,0.12);
+}
+.section-title {
+  font-size: clamp(1.6rem, 3vw, 2.5rem);
+  font-weight: 900;
+  color: var(--gray-900);
+  margin-bottom: 1rem;
+  line-height: 1.3;
+}
+[data-theme="dark"] .section-title { color: var(--gray-900); }
+.section-title span { color: var(--primary); }
+.section-desc {
+  font-size: 1rem; color: var(--gray-500);
+  max-width: 600px; margin: 0 auto;
+  line-height: 1.8;
+}
+.divider {
+  width: 60px; height: 4px;
+  background: var(--grad-primary);
+  border-radius: 2px;
+  margin: 1rem auto;
+}
+
+/* ============================================================
+   REVEAL ANIMATION
+   ============================================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ============================================================
+   QUICK SERVICES
+   ============================================================ */
+#quick-services {
+  background: var(--primary);
+  padding: 2rem 0;
+}
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1px;
+}
+.quick-item {
+  display: flex; flex-direction: column;
+  align-items: center; text-align: center;
+  padding: 1.5rem 1rem;
+  color: white;
+  cursor: pointer;
+  transition: var(--transition);
+  text-decoration: none;
+  background: transparent;
+  border: none;
+  font-family: var(--font-ar);
+  position: relative;
+}
+.quick-item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.08);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.quick-item:hover::after { opacity: 1; }
+.quick-item i {
+  font-size: 1.8rem; margin-bottom: 0.6rem;
+  color: var(--sky-light);
+}
+.quick-item span {
+  font-size: 0.85rem; font-weight: 600;
+}
+
+/* ============================================================
+   ABOUT / MISSION / VISION
+   ============================================================ */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem; align-items: center;
+}
+.about-image-wrap {
+  position: relative;
+}
+.about-img-main {
+  width: 100%;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
+  object-fit: cover;
+  height: 450px;
+}
+.about-img-badge {
+  position: absolute;
+  bottom: -1.5rem; right: -1.5rem;
+  background: var(--grad-primary);
+  color: white;
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+}
+.about-img-badge-num {
+  font-size: 2.5rem; font-weight: 900; display: block;
+}
+.about-img-badge-text {
+  font-size: 0.78rem; opacity: 0.9;
+}
+.about-text { }
+.about-label {
+  font-size: 0.78rem; font-weight: 700;
+  color: var(--primary); letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+.about-title {
+  font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+  font-weight: 900;
+  color: var(--gray-900);
+  line-height: 1.3;
+  margin-bottom: 1.25rem;
+}
+.about-desc {
+  color: var(--gray-500); line-height: 1.9;
+  font-size: 0.95rem; margin-bottom: 2rem;
+}
+.mvv-cards {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1rem; margin-bottom: 2rem;
+}
+.mvv-card {
+  background: var(--gray-50);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  border: 1px solid var(--gray-200);
+  transition: var(--transition);
+}
+[data-theme="dark"] .mvv-card {
+  background: var(--gray-100);
+  border-color: var(--gray-200);
+}
+.mvv-card:hover {
+  border-color: var(--primary);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+.mvv-card i {
+  font-size: 1.4rem;
+  color: var(--primary);
+  margin-bottom: 0.6rem;
+}
+.mvv-card h4 {
+  font-size: 0.9rem; font-weight: 700;
+  color: var(--gray-900); margin-bottom: 0.3rem;
+}
+.mvv-card p { font-size: 0.78rem; color: var(--gray-500); line-height: 1.6; }
+
+/* ============================================================
+   STATS SECTION
+   ============================================================ */
+#stats {
+  background: var(--navy-2);
+  padding: 5rem 0;
+  position: relative; overflow: hidden;
+}
+#stats::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.stats-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem; position: relative;
+}
+.stat-card {
+  text-align: center;
+  padding: 2.5rem 1.5rem;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius-lg);
+  transition: var(--transition);
+  cursor: default;
+}
+.stat-card:hover {
+  background: rgba(255,255,255,0.08);
+  border-color: rgba(56,189,248,0.3);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+}
+.stat-icon {
+  width: 60px; height: 60px;
+  background: var(--grad-primary);
+  border-radius: var(--radius-md);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; color: white;
+  margin: 0 auto 1rem;
+}
+.stat-number {
+  font-size: 2.8rem; font-weight: 900;
+  color: white; display: block;
+}
+.stat-number span { color: var(--sky); }
+.stat-label {
+  font-size: 0.85rem; color: rgba(255,255,255,0.6);
+  display: block; margin-top: 0.25rem;
+}
+
+/* ============================================================
+   DEPARTMENTS
+   ============================================================ */
+.dept-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+.dept-card {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  transition: var(--transition);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+[data-theme="dark"] .dept-card {
+  background: var(--gray-100);
+  border-color: var(--gray-200);
+}
+.dept-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 4px;
+  background: var(--grad-primary);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+.dept-card:hover::before { transform: scaleX(1); }
+.dept-card:hover {
+  border-color: var(--primary);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-4px);
+}
+.dept-icon {
+  width: 56px; height: 56px;
+  border-radius: var(--radius-md);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; margin-bottom: 1.25rem;
+}
+.dept-card h3 {
+  font-size: 1rem; font-weight: 700;
+  color: var(--gray-900); margin-bottom: 0.5rem;
+}
+.dept-card p {
+  font-size: 0.85rem; color: var(--gray-500); line-height: 1.7;
+}
+.dept-arrow {
+  position: absolute; bottom: 1.5rem; left: 1.5rem;
+  width: 32px; height: 32px;
+  background: var(--gray-100);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.8rem;
+  color: var(--gray-500);
+  transition: var(--transition);
+}
+.dept-card:hover .dept-arrow {
+  background: var(--primary);
+  color: white;
+  transform: translateX(-4px);
+}
+
+/* ============================================================
+   HEALTH INSTITUTIONS
+   ============================================================ */
+.institutions-tabs {
+  display: flex; gap: 0.5rem; justify-content: center;
+  margin-bottom: 3rem; flex-wrap: wrap;
+}
+.inst-tab {
+  padding: 0.6rem 1.5rem;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--gray-200);
+  background: transparent;
+  color: var(--gray-500);
+  font-family: var(--font-ar);
+  font-size: 0.88rem; font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.inst-tab:hover, .inst-tab.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+}
+.inst-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1.5rem;
+}
+.inst-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--gray-200);
+  transition: var(--transition);
+}
+[data-theme="dark"] .inst-card { background: var(--gray-100); border-color: var(--gray-200); }
+.inst-card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-4px);
+}
+.inst-card-header {
+  height: 160px;
+  position: relative;
+  overflow: hidden;
+}
+.inst-card-header img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.inst-card:hover .inst-card-header img {
+  transform: scale(1.05);
+}
+.inst-card-badge {
+  position: absolute; top: 1rem; right: 1rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--radius-full);
+  font-size: 0.72rem; font-weight: 700;
+  color: white;
+}
+.badge-hospital { background: var(--primary); }
+.badge-center { background: var(--green); }
+.badge-rural { background: var(--gold); }
+.inst-card-body { padding: 1.5rem; }
+.inst-card-name {
+  font-size: 1rem; font-weight: 700;
+  color: var(--gray-900); margin-bottom: 0.75rem;
+}
+.inst-info {
+  display: flex; align-items: center; gap: 0.5rem;
+  font-size: 0.82rem; color: var(--gray-500);
+  margin-bottom: 0.4rem;
+}
+.inst-info i { color: var(--primary); width: 14px; flex-shrink: 0; }
+
+/* ============================================================
+   NEWS
+   ============================================================ */
+.news-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2rem;
+}
+.news-featured {
+  background: var(--white);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  transition: var(--transition);
+}
+[data-theme="dark"] .news-featured { background: var(--gray-100); }
+.news-featured:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-4px);
+}
+.news-featured-img {
+  height: 280px;
+  overflow: hidden;
+  position: relative;
+}
+.news-featured-img img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.news-featured:hover .news-featured-img img { transform: scale(1.05); }
+.news-featured-cat {
+  position: absolute; bottom: 1rem; right: 1rem;
+  background: var(--primary);
+  color: white; font-size: 0.72rem; font-weight: 700;
+  padding: 0.3rem 0.8rem; border-radius: var(--radius-full);
+}
+.news-featured-body { padding: 2rem; }
+.news-date { font-size: 0.78rem; color: var(--gray-500); margin-bottom: 0.5rem; }
+.news-featured-title {
+  font-size: 1.2rem; font-weight: 700;
+  color: var(--gray-900); line-height: 1.4; margin-bottom: 0.75rem;
+}
+.news-featured-excerpt {
+  font-size: 0.88rem; color: var(--gray-500); line-height: 1.8;
+  margin-bottom: 1.5rem;
+}
+.news-read-more {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  color: var(--primary); font-weight: 600; font-size: 0.88rem;
+  text-decoration: none; transition: gap 0.3s;
+}
+.news-read-more:hover { gap: 0.8rem; }
+.news-list { display: flex; flex-direction: column; gap: 1rem; }
+.news-item {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  display: flex; gap: 1rem;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--gray-200);
+  transition: var(--transition);
+}
+[data-theme="dark"] .news-item { background: var(--gray-100); border-color: var(--gray-200); }
+.news-item:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary);
+  transform: translateX(-4px);
+}
+.news-item-date {
+  flex-shrink: 0;
+  background: var(--primary);
+  color: white;
+  border-radius: var(--radius-sm);
+  padding: 0.5rem;
+  text-align: center;
+  min-width: 50px;
+}
+.news-item-day { font-size: 1.3rem; font-weight: 900; display: block; line-height: 1; }
+.news-item-month { font-size: 0.65rem; display: block; margin-top: 2px; }
+.news-item-title {
+  font-size: 0.88rem; font-weight: 600;
+  color: var(--gray-900); line-height: 1.5;
+}
+.news-item-cat { font-size: 0.72rem; color: var(--primary); margin-top: 0.25rem; }
+
+/* ============================================================
+   PROGRAMS
+   ============================================================ */
+.programs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+.prog-card {
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  color: white;
+  position: relative; overflow: hidden;
+  transition: var(--transition);
+  cursor: pointer;
+}
+.prog-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-xl); }
+.prog-card::after {
+  content: '';
+  position: absolute;
+  top: -50%; right: -50%;
+  width: 200%; height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+  pointer-events: none;
+}
+.prog-card-1 { background: linear-gradient(135deg, #0057B8, #1a6fd4); }
+.prog-card-2 { background: linear-gradient(135deg, #10B981, #059669); }
+.prog-card-3 { background: linear-gradient(135deg, #8B5CF6, #6D28D9); }
+.prog-card-4 { background: linear-gradient(135deg, #F59E0B, #D97706); }
+.prog-card-5 { background: linear-gradient(135deg, #EF4444, #DC2626); }
+.prog-card-6 { background: linear-gradient(135deg, #06B6D4, #0284C7); }
+.prog-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+.prog-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.5rem; }
+.prog-desc { font-size: 0.82rem; opacity: 0.85; line-height: 1.6; }
+.prog-tag {
+  position: absolute; top: 1.25rem; left: 1.25rem;
+  background: rgba(255,255,255,0.2);
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-full);
+  font-size: 0.7rem; font-weight: 600;
+}
+
+/* ============================================================
+   DIRECTOR MESSAGE
+   ============================================================ */
+#director {
+  background: var(--navy-2);
+  padding: 6rem 0; position: relative; overflow: hidden;
+}
+#director::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(0,87,184,0.3) 0%, transparent 60%);
+}
+.director-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 5rem; align-items: center;
+  position: relative;
+}
+.director-photo-wrap { position: relative; }
+.director-photo {
+  width: 100%;
+  max-width: 320px;
+  border-radius: var(--radius-xl);
+  box-shadow: 0 32px 80px rgba(0,0,0,0.4);
+  border: 4px solid rgba(255,255,255,0.1);
+  object-fit: cover;
+  height: 380px;
+}
+.director-badge {
+  position: absolute; bottom: -1rem; right: -1rem;
+  background: var(--grad-primary);
+  color: white; border-radius: var(--radius-md);
+  padding: 1rem 1.5rem;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+}
+.director-badge i { font-size: 1.5rem; display: block; margin-bottom: 0.3rem; }
+.director-badge span { font-size: 0.75rem; font-weight: 600; }
+.director-content { color: white; }
+.director-quote-icon {
+  font-size: 5rem; color: rgba(56,189,248,0.2);
+  line-height: 1; margin-bottom: 1rem;
+  font-family: Georgia, serif;
+}
+.director-quote {
+  font-size: 1.1rem; line-height: 2;
+  color: rgba(255,255,255,0.85);
+  margin-bottom: 2rem;
+  font-style: italic;
+}
+.director-name {
+  font-size: 1.25rem; font-weight: 800; color: white;
+}
+.director-title {
+  font-size: 0.85rem; color: var(--sky-light); margin-top: 0.25rem;
+}
+
+/* ============================================================
+   DIGITAL SERVICES
+   ============================================================ */
+.digital-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+.digital-card {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-lg);
+  padding: 2rem 1.5rem;
+  text-align: center;
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition);
+  display: flex; flex-direction: column;
+  align-items: center; gap: 1rem;
+  position: relative; overflow: hidden;
+}
+[data-theme="dark"] .digital-card { background: var(--gray-100); border-color: var(--gray-200); }
+.digital-card::before {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 0;
+  background: var(--grad-primary);
+  transition: height 0.3s ease;
+}
+.digital-card:hover::before { height: 4px; }
+.digital-card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-4px);
+  border-color: var(--primary);
+}
+.digital-icon {
+  width: 64px; height: 64px;
+  border-radius: var(--radius-md);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem;
+  transition: transform 0.3s;
+}
+.digital-card:hover .digital-icon { transform: scale(1.1) rotate(5deg); }
+.digital-title {
+  font-size: 0.9rem; font-weight: 700; color: var(--gray-900);
+}
+.digital-desc { font-size: 0.78rem; color: var(--gray-500); line-height: 1.6; }
+
+/* ============================================================
+   EMERGENCY NUMBERS
+   ============================================================ */
+#emergency {
+  background: #EF4444;
+  padding: 4rem 0;
+}
+.emergency-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+.emerg-card {
+  text-align: center;
+  color: white;
+  padding: 2rem;
+  background: rgba(255,255,255,0.1);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(255,255,255,0.2);
+  transition: var(--transition);
+  cursor: pointer;
+  text-decoration: none;
+  display: block;
+}
+.emerg-card:hover {
+  background: rgba(255,255,255,0.2);
+  transform: scale(1.03);
+}
+.emerg-icon { font-size: 2.5rem; display: block; margin-bottom: 0.75rem; }
+.emerg-num { font-size: 2.5rem; font-weight: 900; display: block; line-height: 1; }
+.emerg-label { font-size: 0.85rem; opacity: 0.9; margin-top: 0.4rem; }
+
+/* ============================================================
+   GALLERY
+   ============================================================ */
+.gallery-filter {
+  display: flex; gap: 0.5rem; justify-content: center;
+  flex-wrap: wrap; margin-bottom: 2rem;
+}
+.gallery-btn {
+  padding: 0.5rem 1.25rem;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--gray-200);
+  background: transparent;
+  color: var(--gray-500);
+  font-family: var(--font-ar);
+  font-size: 0.85rem; font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.gallery-btn:hover, .gallery-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+}
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+}
+.gallery-item {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  aspect-ratio: 4/3;
+}
+.gallery-item img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.gallery-overlay {
+  position: absolute; inset: 0;
+  background: rgba(0,87,184,0.7);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.gallery-overlay i { font-size: 2rem; color: white; }
+.gallery-item:hover img { transform: scale(1.1); }
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+
+/* ============================================================
+   LIGHTBOX
+   ============================================================ */
+#lightbox {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.95);
+  z-index: 9998;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+#lightbox.open { opacity: 1; visibility: visible; }
+#lightbox img {
+  max-width: 90vw; max-height: 90vh;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 32px 80px rgba(0,0,0,0.5);
+}
+#lightbox-close {
+  position: absolute; top: 2rem; right: 2rem;
+  background: rgba(255,255,255,0.1);
+  border: none; color: white;
+  width: 48px; height: 48px;
+  border-radius: 50%; font-size: 1.2rem;
+  cursor: pointer; transition: var(--transition);
+}
+#lightbox-close:hover { background: var(--primary); }
+
+/* ============================================================
+   FAQ
+   ============================================================ */
+.faq-list { max-width: 800px; margin: 0 auto; }
+.faq-item {
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-md);
+  margin-bottom: 0.75rem;
+  overflow: hidden;
+  transition: var(--transition);
+}
+[data-theme="dark"] .faq-item { border-color: var(--gray-200); }
+.faq-item.open { border-color: var(--primary); }
+.faq-q {
+  width: 100%;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+  background: var(--white);
+  border: none; cursor: pointer;
+  font-family: var(--font-ar);
+  font-size: 0.95rem; font-weight: 600;
+  color: var(--gray-900);
+  text-align: right;
+  transition: var(--transition);
+}
+[data-theme="dark"] .faq-q { background: var(--gray-100); color: var(--gray-900); }
+.faq-item.open .faq-q { background: var(--primary); color: white; }
+.faq-q i { transition: transform 0.3s; flex-shrink: 0; margin-right: 1rem; }
+.faq-item.open .faq-q i { transform: rotate(180deg); }
+.faq-a {
+  max-height: 0; overflow: hidden;
+  background: var(--gray-50);
+  transition: max-height 0.4s ease, padding 0.3s;
+  padding: 0 1.5rem;
+  font-size: 0.9rem; color: var(--gray-500);
+  line-height: 1.8;
+}
+[data-theme="dark"] .faq-a { background: var(--gray-50); }
+.faq-item.open .faq-a { max-height: 500px; padding: 1.25rem 1.5rem; }
+
+/* ============================================================
+   DOWNLOADS
+   ============================================================ */
+.downloads-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1rem;
+}
+.download-item {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1.5rem;
+  display: flex; align-items: center; gap: 1rem;
+  transition: var(--transition);
+  text-decoration: none; color: inherit;
+  cursor: pointer;
+}
+[data-theme="dark"] .download-item { background: var(--gray-100); border-color: var(--gray-200); }
+.download-item:hover {
+  border-color: var(--primary);
+  box-shadow: var(--shadow-md);
+  transform: translateX(-3px);
+}
+.download-icon {
+  width: 48px; height: 48px;
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+.dl-pdf { background: rgba(239,68,68,0.1); color: #EF4444; }
+.dl-word { background: rgba(0,87,184,0.1); color: var(--primary); }
+.dl-xls { background: rgba(16,185,129,0.1); color: var(--green); }
+.download-info h4 { font-size: 0.9rem; font-weight: 600; color: var(--gray-900); }
+.download-info p { font-size: 0.75rem; color: var(--gray-500); margin-top: 0.2rem; }
+.download-btn {
+  margin-right: auto;
+  color: var(--primary); font-size: 0.8rem;
+  display: flex; align-items: center; gap: 0.3rem;
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   CONTACT
+   ============================================================ */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 3rem;
+}
+.contact-info-cards { display: flex; flex-direction: column; gap: 1rem; }
+.contact-card {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  display: flex; align-items: flex-start; gap: 1rem;
+  transition: var(--transition);
+}
+[data-theme="dark"] .contact-card { background: var(--gray-100); border-color: var(--gray-200); }
+.contact-card:hover { border-color: var(--primary); box-shadow: var(--shadow-md); }
+.contact-card-icon {
+  width: 48px; height: 48px;
+  background: var(--grad-primary);
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-size: 1.1rem; flex-shrink: 0;
+}
+.contact-card-label { font-size: 0.75rem; color: var(--gray-500); margin-bottom: 0.3rem; }
+.contact-card-value { font-size: 0.95rem; font-weight: 600; color: var(--gray-900); }
+.contact-form {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-xl);
+  padding: 2.5rem;
+}
+[data-theme="dark"] .contact-form { background: var(--gray-100); border-color: var(--gray-200); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-group { margin-bottom: 1.25rem; }
+.form-label {
+  display: block; font-size: 0.85rem; font-weight: 600;
+  color: var(--gray-700); margin-bottom: 0.5rem;
+}
+.form-input, .form-textarea, .form-select {
+  width: 100%;
+  padding: 0.8rem 1.1rem;
+  border: 1.5px solid var(--gray-200);
+  border-radius: var(--radius-sm);
+  background: var(--gray-50);
+  color: var(--gray-900);
+  font-family: var(--font-ar);
+  font-size: 0.9rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+  direction: rtl;
+}
+[data-theme="dark"] .form-input,
+[data-theme="dark"] .form-textarea,
+[data-theme="dark"] .form-select {
+  background: var(--gray-200);
+  border-color: var(--gray-300);
+  color: var(--gray-900);
+}
+.form-input:focus, .form-textarea:focus, .form-select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(0,87,184,0.1);
+  background: var(--white);
+}
+.form-textarea { resize: vertical; min-height: 120px; }
+.btn-submit {
+  width: 100%;
+  padding: 1rem;
+  background: var(--grad-primary);
+  color: white; border: none; cursor: pointer;
+  border-radius: var(--radius-full);
+  font-family: var(--font-ar);
+  font-size: 1rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+  transition: var(--transition);
+  box-shadow: 0 8px 24px rgba(0,87,184,0.3);
+}
+.btn-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(0,87,184,0.4);
+}
+
+/* ============================================================
+   MAP
+   ============================================================ */
+.map-container {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  margin-top: 3rem;
+}
+.map-container iframe {
+  width: 100%; height: 450px; border: none;
+  display: block;
+}
+
+/* ============================================================
+   PARTNERS
+   ============================================================ */
+.partners-track {
+  overflow: hidden;
+  position: relative;
+}
+.partners-track::before, .partners-track::after {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0; width: 100px;
+  z-index: 1;
+}
+.partners-track::before { left: 0; background: linear-gradient(to right, var(--white), transparent); }
+.partners-track::after { right: 0; background: linear-gradient(to left, var(--white), transparent); }
+[data-theme="dark"] .partners-track::before { background: linear-gradient(to right, var(--gray-50), transparent); }
+[data-theme="dark"] .partners-track::after { background: linear-gradient(to left, var(--gray-50), transparent); }
+.partners-scroll {
+  display: flex; gap: 2rem;
+  animation: scroll-partners 20s linear infinite;
+  width: max-content;
+}
+.partner-item {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-md);
+  padding: 1rem 2rem;
+  display: flex; align-items: center; gap: 0.75rem;
+  font-size: 0.85rem; font-weight: 600;
+  color: var(--gray-500); white-space: nowrap;
+  flex-shrink: 0;
+  transition: var(--transition);
+}
+[data-theme="dark"] .partner-item { background: var(--gray-100); border-color: var(--gray-200); }
+.partner-item:hover { border-color: var(--primary); color: var(--primary); }
+.partner-item i { font-size: 1.2rem; color: var(--primary); }
+@keyframes scroll-partners {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+#footer {
+  background: var(--navy-2);
+  color: rgba(255,255,255,0.75);
+  padding: 5rem 0 2rem;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3rem; margin-bottom: 3rem;
+}
+.footer-brand { }
+.footer-logo {
+  display: flex; align-items: center; gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+.footer-logo-icon {
+  width: 48px; height: 48px;
+  background: var(--grad-primary);
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; color: white;
+}
+.footer-logo-text { color: white; font-size: 0.9rem; font-weight: 700; line-height: 1.4; }
+.footer-desc {
+  font-size: 0.85rem; line-height: 1.9; margin-bottom: 1.5rem;
+}
+.footer-social {
+  display: flex; gap: 0.5rem;
+}
+.social-btn {
+  width: 38px; height: 38px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(255,255,255,0.6);
+  font-size: 0.9rem; cursor: pointer;
+  transition: var(--transition);
+  text-decoration: none;
+}
+.social-btn:hover { background: var(--primary); border-color: var(--primary); color: white; }
+.footer-col h4 {
+  color: white; font-size: 0.9rem; font-weight: 700;
+  margin-bottom: 1.25rem; padding-bottom: 0.75rem;
+  border-bottom: 2px solid rgba(255,255,255,0.08);
+}
+.footer-links { list-style: none; }
+.footer-links li { margin-bottom: 0.6rem; }
+.footer-links a {
+  color: rgba(255,255,255,0.6); text-decoration: none;
+  font-size: 0.85rem; transition: color 0.2s;
+  display: flex; align-items: center; gap: 0.4rem;
+}
+.footer-links a::before {
+  content: '›';
+  color: var(--primary);
+}
+.footer-links a:hover { color: var(--sky-light); padding-right: 4px; }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 0.8rem; color: rgba(255,255,255,0.4);
+  flex-wrap: wrap; gap: 1rem;
+}
+.footer-bottom a { color: var(--sky-light); text-decoration: none; }
+.footer-ministry {
+  display: flex; align-items: center; gap: 0.5rem;
+}
+
+/* ============================================================
+   BACK TO TOP
+   ============================================================ */
+#back-to-top {
+  position: fixed; bottom: 2rem; right: 2rem;
+  width: 48px; height: 48px;
+  background: var(--grad-primary);
+  color: white; border: none; cursor: pointer;
+  border-radius: var(--radius-full);
+  font-size: 1rem;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--shadow-lg);
+  transition: var(--transition);
+  opacity: 0; visibility: hidden;
+  z-index: 900;
+}
+#back-to-top.visible { opacity: 1; visibility: visible; }
+#back-to-top:hover { transform: translateY(-3px); box-shadow: var(--shadow-xl); }
+
+/* ============================================================
+   NOTIFICATION
+   ============================================================ */
+#notification {
+  position: fixed; bottom: 2rem; left: 2rem;
+  background: var(--gray-900);
+  color: white;
+  padding: 1rem 1.5rem;
+  border-radius: var(--radius-md);
+  font-size: 0.88rem;
+  box-shadow: var(--shadow-xl);
+  z-index: 9000;
+  transform: translateX(-120%);
+  transition: transform 0.4s cubic-bezier(0.23,1,0.32,1);
+  display: flex; align-items: center; gap: 0.75rem;
+  max-width: 320px;
+}
+#notification.show { transform: translateX(0); }
+#notification i { color: var(--green-light); font-size: 1.1rem; }
+
+/* ============================================================
+   SEARCH OVERLAY
+   ============================================================ */
+#search-overlay {
+  position: fixed; inset: 0;
+  background: rgba(10,22,40,0.95);
+  backdrop-filter: var(--blur);
+  z-index: 2000;
+  display: flex; align-items: flex-start;
+  justify-content: center;
+  padding-top: 8rem;
+  opacity: 0; visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+#search-overlay.open { opacity: 1; visibility: visible; }
+#search-overlay-close {
+  position: absolute; top: 2rem; left: 2rem;
+  background: none; border: none; color: rgba(255,255,255,0.6);
+  font-size: 1.5rem; cursor: pointer;
+}
+.search-box {
+  width: 100%; max-width: 600px;
+  position: relative;
+}
+.search-box input {
+  width: 100%;
+  padding: 1.25rem 4rem 1.25rem 1.5rem;
+  background: rgba(255,255,255,0.05);
+  border: 2px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius-full);
+  color: white;
+  font-size: 1.1rem;
+  font-family: var(--font-ar);
+  outline: none;
+  transition: border-color 0.2s;
+  direction: rtl;
+}
+.search-box input:focus { border-color: var(--primary); }
+.search-box input::placeholder { color: rgba(255,255,255,0.4); }
+.search-box i {
+  position: absolute; left: 1.5rem; top: 50%;
+  transform: translateY(-50%);
+  color: rgba(255,255,255,0.4); font-size: 1.1rem;
+}
+
+/* ============================================================
+   RIPPLE EFFECT
+   ============================================================ */
+.ripple-container { position: relative; overflow: hidden; }
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.3);
+  transform: scale(0);
+  animation: ripple-anim 0.6s linear;
+  pointer-events: none;
+}
+@keyframes ripple-anim {
+  to { transform: scale(4); opacity: 0; }
+}
+
+/* ============================================================
+   TIMELINE
+   ============================================================ */
+.timeline { position: relative; padding: 1rem 0; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0;
+  right: 50%; width: 2px;
+  background: var(--grad-primary);
+}
+.timeline-item {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem; margin-bottom: 2.5rem;
+  position: relative;
+}
+.timeline-item:nth-child(even) .timeline-content { grid-column: 2; }
+.timeline-item:nth-child(odd) .timeline-content { grid-column: 1; }
+.timeline-dot {
+  position: absolute;
+  right: calc(50% - 12px); top: 1rem;
+  width: 24px; height: 24px;
+  background: var(--grad-primary);
+  border-radius: 50%;
+  border: 3px solid white;
+  box-shadow: 0 0 0 4px rgba(0,87,184,0.2);
+  z-index: 1;
+}
+.timeline-content {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+[data-theme="dark"] .timeline-content { background: var(--gray-100); border-color: var(--gray-200); }
+.timeline-content:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.timeline-year {
+  font-size: 0.78rem; font-weight: 700;
+  color: var(--primary); margin-bottom: 0.5rem;
+}
+.timeline-title { font-size: 0.95rem; font-weight: 700; color: var(--gray-900); margin-bottom: 0.4rem; }
+.timeline-desc { font-size: 0.82rem; color: var(--gray-500); line-height: 1.7; }
+
+/* ============================================================
+   ORG CHART
+   ============================================================ */
+.orgchart-wrap { overflow-x: auto; padding: 2rem 0; }
+.org-level { display: flex; justify-content: center; gap: 1.5rem; margin-bottom: 2rem; position: relative; }
+.org-node {
+  background: var(--white);
+  border: 2px solid var(--gray-200);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.5rem;
+  text-align: center;
+  min-width: 150px;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  flex-shrink: 0;
+}
+[data-theme="dark"] .org-node { background: var(--gray-100); border-color: var(--gray-300); }
+.org-node:hover { border-color: var(--primary); box-shadow: var(--shadow-md); }
+.org-node.root {
+  background: var(--grad-primary);
+  border-color: var(--primary-dark);
+  color: white;
+  padding: 1.25rem 2.5rem;
+}
+.org-node.root .org-title { color: white; }
+.org-node.root .org-role { color: rgba(255,255,255,0.8); }
+.org-title { font-size: 0.88rem; font-weight: 700; color: var(--gray-900); }
+.org-role { font-size: 0.72rem; color: var(--gray-500); margin-top: 0.2rem; }
+.org-connector {
+  display: flex; justify-content: center;
+  margin-bottom: 0;
+}
+.org-connector-line {
+  width: 2px; height: 30px;
+  background: var(--grad-primary);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 1200px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .director-grid { gap: 3rem; }
+}
+@media (max-width: 1024px) {
+  .hero-content { grid-template-columns: 1fr; gap: 2rem; text-align: center; }
+  .hero-subtitle { max-width: 100%; }
+  .hero-visual { display: none; }
+  .hero-stats { max-width: 480px; margin: 2rem auto 0; }
+  .hero-buttons { justify-content: center; }
+  .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .about-image-wrap { max-width: 500px; margin: 0 auto; }
+  .news-grid { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .director-grid { grid-template-columns: 1fr; text-align: center; }
+  .director-photo { max-width: 240px; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .timeline::before { display: none; }
+  .timeline-item { grid-template-columns: 1fr; gap: 0; }
+  .timeline-item:nth-child(even) .timeline-content,
+  .timeline-item:nth-child(odd) .timeline-content { grid-column: 1; }
+  .timeline-dot { display: none; }
+}
+@media (max-width: 768px) {
+  .section { padding: 4rem 0; }
+  .container { padding: 0 1.25rem; }
+  .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+  .mvv-cards { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .hero-stats { grid-template-columns: 1fr 1fr; }
+  .nav-container { padding: 0 1.25rem; }
+}
+@media (max-width: 480px) {
+  .hero-stats { grid-template-columns: 1fr; max-width: 280px; }
+  .digital-grid { grid-template-columns: repeat(2, 1fr); }
+  .quick-grid { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<!-- PAGE LOADER -->
+<div id="loader">
+  <div class="loader-logo"><i class="fas fa-heartbeat"></i></div>
+  <div class="loader-bar"><div class="loader-progress"></div></div>
+  <div class="loader-text">المندوبية الإقليمية للصحة والحماية الاجتماعية - كلميم</div>
+</div>
+
+<!-- SCROLL PROGRESS -->
+<div id="scroll-progress"></div>
+
+<!-- CUSTOM CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursor-follower"></div>
+
+<!-- NOTIFICATION -->
+<div id="notification"><i class="fas fa-check-circle"></i><span id="notif-msg"></span></div>
+
+<!-- LIGHTBOX -->
+<div id="lightbox">
+  <button id="lightbox-close"><i class="fas fa-times"></i></button>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<!-- SEARCH OVERLAY -->
+<div id="search-overlay">
+  <button id="search-overlay-close"><i class="fas fa-times"></i></button>
+  <div class="search-box">
+    <i class="fas fa-search"></i>
+    <input type="text" placeholder="ابحث في الموقع... / Rechercher..." dir="rtl">
+  </div>
+</div>
+
+<!-- MOBILE NAV -->
+<div id="mobile-nav">
+  <button class="mobile-close" onclick="closeMobileNav()"><i class="fas fa-times"></i></button>
+  <a href="#hero" onclick="closeMobileNav()">الرئيسية</a>
+  <a href="#about" onclick="closeMobileNav()">عن المندوبية</a>
+  <a href="#departments" onclick="closeMobileNav()">الأقسام</a>
+  <a href="#institutions" onclick="closeMobileNav()">المؤسسات الصحية</a>
+  <a href="#news" onclick="closeMobileNav()">الأخبار</a>
+  <a href="#programs" onclick="closeMobileNav()">البرامج</a>
+  <a href="#digital" onclick="closeMobileNav()">الخدمات الرقمية</a>
+  <a href="#contact" onclick="closeMobileNav()">اتصل بنا</a>
+</div>
+
+<!-- ============================================================
+     NAVBAR
+     ============================================================ -->
+<nav id="navbar">
+  <div class="nav-container">
+    <a href="#hero" class="nav-logo">
+      <div class="nav-logo-icon"><i class="fas fa-heartbeat"></i></div>
+      <div class="nav-logo-text">
+        <span class="nav-logo-ar">المندوبية الإقليمية للصحة</span>
+        <span class="nav-logo-fr">Délégation Provinciale de la Santé · Guelmim</span>
+      </div>
+    </a>
+
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#hero" class="active">الرئيسية</a></li>
+      <li><a href="#about">عن المندوبية</a></li>
+      <li><a href="#departments">الأقسام</a></li>
+      <li><a href="#institutions">المؤسسات</a></li>
+      <li><a href="#news">الأخبار</a></li>
+      <li><a href="#programs">البرامج</a></li>
+      <li><a href="#digital">الخدمات</a></li>
+      <li><a href="#contact">اتصل بنا</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="nav-btn" id="search-btn" title="بحث"><i class="fas fa-search"></i></button>
+      <button class="nav-btn" id="dark-mode-btn" title="الوضع الليلي"><i class="fas fa-moon"></i></button>
+      <button class="lang-btn" id="lang-btn">FR</button>
+      <button class="hamburger" id="hamburger" onclick="toggleMobileNav()" aria-label="القائمة">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================================================
+     HERO SECTION
+     ============================================================ -->
+<section id="hero">
+  <div class="hero-shapes">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+  </div>
+  <div class="hero-grid-overlay"></div>
+  <canvas id="particles-canvas" style="position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;"></canvas>
+
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-badge reveal">
+        <i class="fas fa-shield-alt"></i>
+        المملكة المغربية · Royaume du Maroc
+      </div>
+      <h1 class="hero-title reveal reveal-delay-1">
+        المندوبية الإقليمية للصحة<br>
+        والحماية الاجتماعية<br>
+        <span class="typing-text" id="typing-el">إقليم كلميم</span>
+      </h1>
+      <p class="hero-subtitle reveal reveal-delay-2">
+        نرتكز على تقديم خدمات صحية متميزة لجميع ساكنة الإقليم، وضمان الحق في الصحة والحماية الاجتماعية وفق المعايير الدولية للجودة.
+      </p>
+      <div class="hero-buttons reveal reveal-delay-3">
+        <a href="#digital" class="btn-primary-hero ripple-container">
+          <i class="fas fa-calendar-alt"></i>
+          حجز موعد طبي
+        </a>
+        <a href="#about" class="btn-outline-hero">
+          <i class="fas fa-info-circle"></i>
+          اكتشف المزيد
+        </a>
+      </div>
+      <div class="hero-stats reveal reveal-delay-4">
+        <div class="hero-stat">
+          <span class="hero-stat-num" data-count="350">0</span>
+          <span class="hero-stat-label">سرير استشفائي</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num" data-count="24">0</span>
+          <span class="hero-stat-label">مؤسسة صحية</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num" data-count="450">0</span>
+          <span class="hero-stat-label">إطار صحي</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-card-main">
+        <div class="hero-card-icon"><i class="fas fa-hospital"></i></div>
+        <div class="hero-card-title">خدماتنا الصحية الأساسية</div>
+        <ul class="hero-service-list">
+          <li><i class="fas fa-check-circle"></i> الاستشفاء والرعاية الطارئة</li>
+          <li><i class="fas fa-check-circle"></i> التطعيم والوقاية</li>
+          <li><i class="fas fa-check-circle"></i> صحة الأم والطفل</li>
+          <li><i class="fas fa-check-circle"></i> الصحة النفسية</li>
+          <li><i class="fas fa-check-circle"></i> التغطية الصحية الشاملة AMO-Tadamon</li>
+          <li><i class="fas fa-check-circle"></i> المستشفى الجهوي كلميم</li>
+        </ul>
+      </div>
+      <div class="float-card float-card-1">
+        <i class="fas fa-phone"></i>
+        <span>الإسعاف: 15 · SAMU: 141</span>
+      </div>
+      <div class="float-card float-card-2">
+        <i class="fas fa-certificate"></i>
+        <span>ISO 9001 · الجودة المعتمدة</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll" onclick="scrollToSection('quick-services')">
+    <span>اكتشف أكثر</span>
+    <i class="fas fa-chevron-down"></i>
+  </div>
+</section>
+
+<!-- ============================================================
+     QUICK SERVICES BAR
+     ============================================================ -->
+<div id="quick-services">
+  <div class="container">
+    <div class="quick-grid">
+      <a class="quick-item" href="#digital">
+        <i class="fas fa-calendar-check"></i>
+        <span>حجز موعد</span>
+      </a>
+      <a class="quick-item" href="#contact">
+        <i class="fas fa-comment-medical"></i>
+        <span>تقديم شكاية</span>
+      </a>
+      <a class="quick-item" href="#downloads">
+        <i class="fas fa-file-medical"></i>
+        <span>وثائق طبية</span>
+      </a>
+      <a class="quick-item" href="#programs">
+        <i class="fas fa-syringe"></i>
+        <span>برنامج التطعيم</span>
+      </a>
+      <a class="quick-item" href="#emergency">
+        <i class="fas fa-ambulance"></i>
+        <span>أرقام الطوارئ</span>
+      </a>
+      <a class="quick-item" href="#news">
+        <i class="fas fa-bullhorn"></i>
+        <span>الأخبار والإعلانات</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     ABOUT SECTION
+     ============================================================ -->
+<section id="about" class="section">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-image-wrap reveal">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Guelmim_city.jpg/1280px-Guelmim_city.jpg"
+          alt="كلميم" class="about-img-main"
+          onerror="this.src='https://images.unsplash.com/photo-1586773860418-d37222d8fce3?w=800'">
+        <div class="about-img-badge">
+          <span class="about-img-badge-num">2024</span>
+          <span class="about-img-badge-text">سنة التميز الصحي</span>
+        </div>
+      </div>
+
+      <div class="about-text">
+        <div class="about-label">عن المندوبية · À Propos</div>
+        <h2 class="about-title reveal">المندوبية الإقليمية للصحة والحماية الاجتماعية – إقليم كلميم</h2>
+        <p class="about-desc reveal">
+          تضطلع المندوبية الإقليمية للصحة والحماية الاجتماعية بإقليم كلميم بتنفيذ السياسة الصحية للدولة على الصعيد الإقليمي، وذلك في إطار التوجهات الاستراتيجية لوزارة الصحة والحماية الاجتماعية، وتعمل على تقديم خدمات صحية ووقائية وعلاجية لعموم الساكنة، مع ضمان الولوج إلى التغطية الصحية الشاملة.
+        </p>
+        <div class="mvv-cards reveal">
+          <div class="mvv-card">
+            <i class="fas fa-bullseye"></i>
+            <h4>المهمة</h4>
+            <p>تنفيذ السياسة الصحية الوطنية وضمان الولوج المنصف للخدمات الصحية</p>
+          </div>
+          <div class="mvv-card">
+            <i class="fas fa-eye"></i>
+            <h4>الرؤية</h4>
+            <p>نظام صحي متكامل وشامل يلبي احتياجات ساكنة الإقليم</p>
+          </div>
+          <div class="mvv-card">
+            <i class="fas fa-star"></i>
+            <h4>القيم</h4>
+            <p>الشفافية، الجودة، الإنصاف، والاحترام الكامل لكرامة المواطن</p>
+          </div>
+          <div class="mvv-card">
+            <i class="fas fa-chart-line"></i>
+            <h4>الأهداف</h4>
+            <p>تعزيز الصحة العامة وتقليص الهشاشة الصحية وتحسين مؤشرات الصحة</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     STATS
+     ============================================================ -->
+<section id="stats">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge" style="background:rgba(56,189,248,0.1);color:#38BDF8;border-color:rgba(56,189,248,0.2);">
+        <i class="fas fa-chart-bar"></i> الإحصائيات
+      </div>
+      <h2 class="section-title" style="color:white;">أرقام تعكس <span style="-webkit-text-fill-color:inherit;color:#38BDF8;">التزامنا</span></h2>
+      <p class="section-desc">مؤشرات صحية تعكس مستوى الخدمات المقدمة لساكنة إقليم كلميم</p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card reveal">
+        <div class="stat-icon"><i class="fas fa-hospital"></i></div>
+        <span class="stat-number"><span data-count="2">0</span></span>
+        <span class="stat-label">مستشفى عمومي</span>
+      </div>
+      <div class="stat-card reveal reveal-delay-1">
+        <div class="stat-icon"><i class="fas fa-clinic-medical"></i></div>
+        <span class="stat-number"><span data-count="24">0</span></span>
+        <span class="stat-label">مركز صحي ووحدة طبية</span>
+      </div>
+      <div class="stat-card reveal reveal-delay-2">
+        <div class="stat-icon"><i class="fas fa-bed"></i></div>
+        <span class="stat-number"><span data-count="350">0</span><span style="font-size:1.5rem;color:rgba(255,255,255,0.6)">+</span></span>
+        <span class="stat-label">سرير استشفائي</span>
+      </div>
+      <div class="stat-card reveal reveal-delay-3">
+        <div class="stat-icon"><i class="fas fa-user-md"></i></div>
+        <span class="stat-number"><span data-count="450">0</span><span style="font-size:1.5rem;color:rgba(255,255,255,0.6)">+</span></span>
+        <span class="stat-label">إطار طبي وشبه طبي</span>
+      </div>
+      <div class="stat-card reveal reveal-delay-4">
+        <div class="stat-icon"><i class="fas fa-syringe"></i></div>
+        <span class="stat-number"><span data-count="98">0</span><span style="font-size:1.5rem;color:rgba(255,255,255,0.6)">%</span></span>
+        <span class="stat-label">نسبة تغطية التطعيم</span>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-icon"><i class="fas fa-ambulance"></i></div>
+        <span class="stat-number"><span data-count="12">0</span></span>
+        <span class="stat-label">سيارة إسعاف</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     DEPARTMENTS
+     ============================================================ -->
+<section id="departments" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge"><i class="fas fa-sitemap"></i> الأقسام والمصالح</div>
+      <h2 class="section-title">أقسام <span>المندوبية</span></h2>
+      <div class="divider"></div>
+      <p class="section-desc">تضم المندوبية مجموعة من الأقسام المتخصصة لتقديم أحسن الخدمات الصحية</p>
+    </div>
+    <div class="dept-grid">
+      <div class="dept-card reveal ripple-container">
+        <div class="dept-icon" style="background:rgba(0,87,184,0.1);">
+          <i class="fas fa-shield-virus" style="color:#0057B8;"></i>
+        </div>
+        <h3>مصلحة الوبائيات والمكافحة الصحية</h3>
+        <p>مراقبة ومكافحة الأمراض المعدية وغير المعدية، وتنسيق استجابة المنظومة الصحية للحالات الوبائية</p>
+        <div class="dept-arrow"><i class="fas fa-arrow-left"></i></div>
+      </div>
+      <div class="dept-card reveal reveal-delay-1 ripple-container">
+        <div class="dept-icon" style="background:rgba(16,185,129,0.1);">
+          <i class="fas fa-baby" style="color:#10B981;"></i>
+        </div>
+        <h3>مصلحة صحة الأم والطفل</h3>
+        <p>متابعة صحة الأم خلال الحمل والوضع، وصحة الطفل والتغذية والتطعيم والتنمية الاجتماعية</p>
+        <div class="dept-arrow"><i class="fas fa-arrow-left"></i></div>
+      </div>
+      <div class="dept-card reveal reveal-delay-2 ripple-container">
+        <div class="dept-icon" style="background:rgba(245,158,11,0.1);">
+          <i class="fas fa-syringe" style="color:#F59E0B;"></i>
+        </div>
+        <h3>مصلحة برامج التطعيم</h3>
+        <p>تنفيذ البرنامج الوطني للتطعيم والتسويق الاجتماعي للتطعيم، وتتبع التغطية التلقيحية</p>
+        <div class="dept-arrow"><i class="fas fa-arrow-left"></i></div>
+      </div>
+      <div class="dept-card reveal reveal-delay-3 ripple-container">
+        <div class="dept-icon" style="background:rgba(139,92,246,0.1);">
+          <i class="fas fa-microscope" style="color:#8B5CF6;"></i>
+        </div>
+        <h3>مصلحة الصحة البيئية</h3>
+        <p>مراقبة جودة المياه الصالحة للشرب ومكافحة الأمراض الناقلة والنظافة البيئية والغذائية</p>
+        <div class="dept-arrow"><i class="fas fa-arrow-left"></i></div>
+      </div>
+      <div class="dept-card reveal ripple-container">
+        <div class="dept-icon" style="background:rgba(6,182,212,0.1);">
+          <i class="fas fa-chart-line" style="color:#06B6D4;"></i>
+        </div>
+        <h3>مصلحة التخطيط والإحصاء</h3>
+        <p>جمع وتحليل المعطيات الصحية وتخطيط الموارد البشرية والمادية وإعداد التقارير الدورية</p>
+        <div class="dept-arrow"><i class="fas fa-arrow-left"></i></div>
+      </div>
+      <div class="dept-card reveal reveal-delay-1 ripple-container">
+        <div class="dept-icon" style="background:rgba(239,68,68,0.1);">
+          <i class="fas fa-heartbeat" style="color:#EF4444;"></i>
+        </div>
+        <h3>مصلحة الشؤون المالية والإدارية</h3>
+        <p>تدبير الميزانية والموارد البشرية والممتلكات وضمان التسيير الإداري السليم للمندوبية</p>
+        <div class="dept-arrow"><i class="fas fa-arrow-left"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     HEALTH INSTITUTIONS
+     ============================================================ -->
+<section id="institutions" class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge"><i class="fas fa-hospital"></i> المؤسسات الصحية</div>
+      <h2 class="section-title">شبكتنا <span>الصحية</span></h2>
+      <div class="divider"></div>
+      <p class="section-desc">المؤسسات الاستشفائية ومراكز الصحة التابعة للمندوبية الإقليمية بكلميم</p>
+    </div>
+    <div class="institutions-tabs">
+      <button class="inst-tab active" onclick="filterInst('all', this)">الكل</button>
+      <button class="inst-tab" onclick="filterInst('hospital', this)">المستشفيات</button>
+      <button class="inst-tab" onclick="filterInst('center', this)">مراكز الصحة</button>
+      <button class="inst-tab" onclick="filterInst('rural', this)">الوحدات القروية</button>
+    </div>
+    <div class="inst-grid" id="inst-grid">
+      <div class="inst-card reveal" data-cat="hospital">
+        <div class="inst-card-header">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Guelmim_region.jpg/800px-Guelmim_region.jpg"
+            alt="المستشفى الجهوي" onerror="this.src='https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?w=600'">
+          <span class="inst-card-badge badge-hospital">مستشفى جهوي</span>
+        </div>
+        <div class="inst-card-body">
+          <div class="inst-card-name">المستشفى الجهوي كلميم</div>
+          <div class="inst-info"><i class="fas fa-map-marker-alt"></i> الطريق الوطني رقم 1، كلميم</div>
+          <div class="inst-info"><i class="fas fa-phone"></i> 0528 87 21 03</div>
+          <div class="inst-info"><i class="fas fa-bed"></i> 300+ سرير</div>
+          <div class="inst-info"><i class="fas fa-clock"></i> 24/7 - خدمة متواصلة</div>
+        </div>
+      </div>
+      <div class="inst-card reveal reveal-delay-1" data-cat="hospital">
+        <div class="inst-card-header">
+          <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=600" alt="مستشفى أسا الزاك">
+          <span class="inst-card-badge badge-hospital">مستشفى قروي</span>
+        </div>
+        <div class="inst-card-body">
+          <div class="inst-card-name">مستشفى آسا الزاك</div>
+          <div class="inst-info"><i class="fas fa-map-marker-alt"></i> إقليم آسا الزاك</div>
+          <div class="inst-info"><i class="fas fa-phone"></i> 0528 70 02 02</div>
+          <div class="inst-info"><i class="fas fa-bed"></i> خدمات أساسية</div>
+          <div class="inst-info"><i class="fas fa-clock"></i> 24/7 - خدمة متواصلة</div>
+        </div>
+      </div>
+      <div class="inst-card reveal reveal-delay-2" data-cat="center">
+        <div class="inst-card-header">
+          <img src="https://images.unsplash.com/photo-1551190822-a9333d879b1f?w=600" alt="مركز الصحة الحضري">
+          <span class="inst-card-badge badge-center">مركز صحي</span>
+        </div>
+        <div class="inst-card-body">
+          <div class="inst-card-name">المركز الصحي الحضري - كلميم المدينة</div>
+          <div class="inst-info"><i class="fas fa-map-marker-alt"></i> شارع محمد الخامس، كلميم</div>
+          <div class="inst-info"><i class="fas fa-phone"></i> 0528 87 24 23</div>
+          <div class="inst-info"><i class="fas fa-stethoscope"></i> طب عام، توليد، تطعيم</div>
+          <div class="inst-info"><i class="fas fa-clock"></i> 8h - 17h</div>
+        </div>
+      </div>
+      <div class="inst-card reveal reveal-delay-3" data-cat="center">
+        <div class="inst-card-header">
+          <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?w=600" alt="مركز صحي اشبيكة">
+          <span class="inst-card-badge badge-center">مركز صحي</span>
+        </div>
+        <div class="inst-card-body">
+          <div class="inst-card-name">المركز الصحي - اشبيكة</div>
+          <div class="inst-info"><i class="fas fa-map-marker-alt"></i> اشبيكة، إقليم كلميم</div>
+          <div class="inst-info"><i class="fas fa-phone"></i> 0528 87 XX XX</div>
+          <div class="inst-info"><i class="fas fa-stethoscope"></i> طب عام، صحة الأم والطفل</div>
+          <div class="inst-info"><i class="fas fa-clock"></i> 8h - 17h</div>
+        </div>
+      </div>
+      <div class="inst-card reveal" data-cat="rural">
+        <div class="inst-card-header">
+          <img src="https://images.unsplash.com/photo-1533030249568-2ecbc7a4e3a0?w=600" alt="وحدة قروية متنقلة">
+          <span class="inst-card-badge badge-rural">وحدة قروية</span>
+        </div>
+        <div class="inst-card-body">
+          <div class="inst-card-name">الوحدة الصحية القروية - قلتة زمور</div>
+          <div class="inst-info"><i class="fas fa-map-marker-alt"></i> قلتة زمور، إقليم كلميم</div>
+          <div class="inst-info"><i class="fas fa-stethoscope"></i> طب عام، صحة الأم</div>
+          <div class="inst-info"><i class="fas fa-calendar"></i> رحلات طبية منتظمة</div>
+        </div>
+      </div>
+      <div class="inst-card reveal reveal-delay-1" data-cat="rural">
+        <div class="inst-card-header">
+          <img src="https://images.unsplash.com/photo-1581056771107-24ca5f033842?w=600" alt="قافلة طبية">
+          <span class="inst-card-badge badge-rural">قافلة طبية</span>
+        </div>
+        <div class="inst-card-body">
+          <div class="inst-card-name">القوافل الطبية المتعددة التخصصات</div>
+          <div class="inst-info"><i class="fas fa-map-marker-alt"></i> جميع مناطق الإقليم</div>
+          <div class="inst-info"><i class="fas fa-user-md"></i> أطباء متخصصون</div>
+          <div class="inst-info"><i class="fas fa-calendar"></i> دورية - حسب الجدولة</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     DIRECTOR MESSAGE
+     ============================================================ -->
+<section id="director">
+  <div class="container">
+    <div class="director-grid">
+      <div class="director-photo-wrap reveal">
+        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&h=500&fit=crop&crop=top"
+          alt="المندوب الإقليمي" class="director-photo"
+          onerror="this.src='https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400'">
+        <div class="director-badge">
+          <i class="fas fa-award"></i>
+          <span>المندوب الإقليمي</span>
+        </div>
+      </div>
+      <div class="director-content reveal">
+        <div class="section-badge" style="background:rgba(56,189,248,0.1);color:#38BDF8;border-color:rgba(56,189,248,0.2);margin-bottom:1rem;">
+          <i class="fas fa-quote-right"></i> كلمة المندوب
+        </div>
+        <h2 class="section-title" style="color:white;font-size:1.8rem;text-align:right;">
+          في خدمة صحة مواطني <span style="color:#38BDF8;">إقليم كلميم</span>
+        </h2>
+        <div class="director-quote-icon">"</div>
+        <p class="director-quote">
+          يسعدني أن أرحب بكم في الموقع الرسمي للمندوبية الإقليمية للصحة والحماية الاجتماعية بكلميم. التزامنا الأساسي هو تقديم خدمات صحية ذات جودة عالية لجميع ساكنة الإقليم، مع ضمان الولوج المنصف للرعاية الصحية في إطار المبادرة الملكية السامية للتغطية الصحية الشاملة. نعمل بجد على تعزيز المنظومة الصحية الإقليمية وتطوير كفاءات الإطار الصحي وتحديث البنى التحتية لتلبية احتياجات مواطنينا الكرام.
+        </p>
+        <div>
+          <div class="director-name">المندوب الإقليمي للصحة والحماية الاجتماعية</div>
+          <div class="director-title">Délégation Provinciale de la Santé et de la Protection Sociale – Guelmim</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     NEWS
+     ============================================================ -->
+<section id="news" class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge"><i class="fas fa-newspaper"></i> الأخبار والفعاليات</div>
+      <h2 class="section-title">آخر <span>الأخبار</span></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="news-grid">
+      <div class="news-featured reveal">
+        <div class="news-featured-img">
+          <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&h=400&fit=crop"
+            alt="قافلة طبية كلميم"
+            onerror="this.src='https://images.unsplash.com/photo-1504813184591-01572f98c85f?w=800'">
+          <span class="news-featured-cat">قافلة طبية</span>
+        </div>
+        <div class="news-featured-body">
+          <div class="news-date"><i class="far fa-calendar"></i> يونيو 2022</div>
+          <h3 class="news-featured-title">إطلاق وزير الصحة والحماية الاجتماعية لقافلة طبية متعددة التخصصات بإقليم كلميم</h3>
+          <p class="news-featured-excerpt">
+            أطلق السيد وزير الصحة والحماية الاجتماعية قافلة طبية متعددة التخصصات بإقليم كلميم، تهدف إلى تقديم الخدمات الصحية المتخصصة للساكنة في المناطق النائية وتعزيز الوصول إلى الرعاية الصحية.
+          </p>
+          <a href="#" class="news-read-more">قراءة المزيد <i class="fas fa-arrow-left"></i></a>
+        </div>
+      </div>
+      <div class="news-list reveal">
+        <div class="news-item">
+          <div class="news-item-date">
+            <span class="news-item-day">15</span>
+            <span class="news-item-month">مارس 2024</span>
+          </div>
+          <div>
+            <div class="news-item-title">انطلاق عملية "رعاية" للمناطق المعزولة بالإقليم</div>
+            <div class="news-item-cat">رعاية اجتماعية</div>
+          </div>
+        </div>
+        <div class="news-item">
+          <div class="news-item-date" style="background:#10B981;">
+            <span class="news-item-day">08</span>
+            <span class="news-item-month">مارس 2024</span>
+          </div>
+          <div>
+            <div class="news-item-title">الاحتفال باليوم العالمي للمرأة مع تنظيم فحوصات طبية مجانية</div>
+            <div class="news-item-cat">صحة المرأة</div>
+          </div>
+        </div>
+        <div class="news-item">
+          <div class="news-item-date" style="background:#F59E0B;">
+            <span class="news-item-day">22</span>
+            <span class="news-item-month">فبر 2024</span>
+          </div>
+          <div>
+            <div class="news-item-title">إطلاق حملة تحسيسية حول السكري وضغط الدم بكلميم</div>
+            <div class="news-item-cat">توعية صحية</div>
+          </div>
+        </div>
+        <div class="news-item">
+          <div class="news-item-date" style="background:#8B5CF6;">
+            <span class="news-item-day">10</span>
+            <span class="news-item-month">يناير 2024</span>
+          </div>
+          <div>
+            <div class="news-item-title">استمرار أشغال بناء المستشفى الجهوي الجديد بكلميم - 300 سرير</div>
+            <div class="news-item-cat">بنية تحتية</div>
+          </div>
+        </div>
+        <div class="news-item">
+          <div class="news-item-date" style="background:#EF4444;">
+            <span class="news-item-day">05</span>
+            <span class="news-item-month">يناير 2024</span>
+          </div>
+          <div>
+            <div class="news-item-title">تعزيز الأطر الطبية والتمريضية بالمستشفى الجهوي كلميم</div>
+            <div class="news-item-cat">موارد بشرية</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PROGRAMS
+     ============================================================ -->
+<section id="programs" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge"><i class="fas fa-project-diagram"></i> البرامج الصحية</div>
+      <h2 class="section-title">برامجنا <span>الصحية الوطنية</span></h2>
+      <div class="divider"></div>
+      <p class="section-desc">البرامج الصحية الوطنية المنفَّذة على مستوى إقليم كلميم</p>
+    </div>
+    <div class="programs-grid">
+      <div class="prog-card prog-card-1 reveal ripple-container">
+        <span class="prog-tag">وطني</span>
+        <div class="prog-icon">💉</div>
+        <div class="prog-title">البرنامج الوطني للتطعيم</div>
+        <div class="prog-desc">تطعيم الأطفال والبالغين ضد الأمراض المعدية بنسبة تغطية تفوق 98%</div>
+      </div>
+      <div class="prog-card prog-card-2 reveal reveal-delay-1 ripple-container">
+        <span class="prog-tag">AMO-Tadamon</span>
+        <div class="prog-icon">🏥</div>
+        <div class="prog-title">التغطية الصحية الشاملة</div>
+        <div class="prog-desc">ضمان الولوج إلى الخدمات الصحية لجميع الفئات الاجتماعية دون استثناء</div>
+      </div>
+      <div class="prog-card prog-card-3 reveal reveal-delay-2 ripple-container">
+        <span class="prog-tag">وطني</span>
+        <div class="prog-icon">👶</div>
+        <div class="prog-title">صحة الأم والطفل</div>
+        <div class="prog-desc">متابعة الحمل والوضع وصحة الطفل والتغذية والنمو السليم</div>
+      </div>
+      <div class="prog-card prog-card-4 reveal reveal-delay-3 ripple-container">
+        <span class="prog-tag">وطني</span>
+        <div class="prog-icon">🎗️</div>
+        <div class="prog-title">مكافحة السرطان</div>
+        <div class="prog-desc">الكشف المبكر عن سرطان الثدي وعنق الرحم والوقاية والتوعية</div>
+      </div>
+      <div class="prog-card prog-card-5 reveal ripple-container">
+        <span class="prog-tag">وبائي</span>
+        <div class="prog-icon">🦠</div>
+        <div class="prog-title">مكافحة الأمراض المزمنة</div>
+        <div class="prog-desc">الوقاية من السكري وارتفاع ضغط الدم وأمراض القلب والأوعية الدموية</div>
+      </div>
+      <div class="prog-card prog-card-6 reveal reveal-delay-1 ripple-container">
+        <span class="prog-tag">اجتماعي</span>
+        <div class="prog-icon">🌟</div>
+        <div class="prog-title">الصحة النفسية</div>
+        <div class="prog-desc">توفير خدمات الصحة النفسية وتعزيز الصمود النفسي للأفراد والمجتمع</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ORGANIZATIONAL CHART
+     ============================================================ -->
+<section id="orgchart" class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge"><i class="fas fa-sitemap"></i> الهيكل التنظيمي</div>
+      <h2 class="section-title">الهيكل <span>التنظيمي</span></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="orgchart-wrap reveal">
+      <div class="org-level">
+        <div class="org-node root">
+          <div class="org-title">المندوب الإقليمي</div>
+          <div class="org-role">Délégué Provincial</div>
+        </div>
+      </div>
+      <div class="org-connector"><div class="org-connector-line"></div></div>
+      <div class="org-level">
+        <div class="org-node"><div class="org-title">قسم الشؤون الإدارية</div><div class="org-role">Division Administrative</div></div>
+        <div class="org-node"><div class="org-title">قسم العمل الصحي</div><div class="org-role">Division Sanitaire</div></div>
+        <div class="org-node"><div class="org-title">قسم الموارد والتخطيط</div><div class="org-role">Ressources & Planification</div></div>
+      </div>
+      <div class="org-connector"><div class="org-connector-line"></div></div>
+      <div class="org-level" style="gap:0.75rem;flex-wrap:wrap;justify-content:center;">
+        <div class="org-node" style="min-width:120px;padding:0.75rem 1rem;"><div class="org-title" style="font-size:0.78rem;">الوبائيات</div></div>
+        <div class="org-node" style="min-width:120px;padding:0.75rem 1rem;"><div class="org-title" style="font-size:0.78rem;">صحة الأم</div></div>
+        <div class="org-node" style="min-width:120px;padding:0.75rem 1rem;"><div class="org-title" style="font-size:0.78rem;">التطعيم</div></div>
+        <div class="org-node" style="min-width:120px;padding:0.75rem 1rem;"><div class="org-title" style="font-size:0.78rem;">الصحة البيئية</div></div>
+        <div class="org-node" style="min-width:120px;padding:0.75rem 1rem;"><div class="org-title" style="font-size:0.78rem;">المحاسبة</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     DIGITAL SERVICES
+     ============================================================ -->
+<section id="digital" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge"><i class="fas fa-laptop-medical"></i> الخدمات الرقمية</div>
+      <h2 class="section-title">خدماتنا <span>الرقمية</span></h2>
+      <div class="divider"></div>
+      <p class="section-desc">استفد من خدماتنا الرقمية المتاحة على مدار الساعة</p>
+    </div>
+    <div class="digital-grid">
+      <a href="#" class="digital-card reveal ripple-container">
+        <div class="digital-icon" style="background:rgba(0,87,184,0.1);">
+          <i class="fas fa-calendar-alt" style="color:#0057B8;"></i>
+        </div>
+        <div class="digital-title">حجز موعد طبي</div>
+        <div class="digital-desc">احجز موعدك في المستشفى أو المركز الصحي بكل سهولة</div>
+      </a>
+      <a href="#" class="digital-card reveal reveal-delay-1 ripple-container">
+        <div class="digital-icon" style="background:rgba(16,185,129,0.1);">
+          <i class="fas fa-file-medical" style="color:#10B981;"></i>
+        </div>
+        <div class="digital-title">شهادة طبية</div>
+        <div class="digital-desc">طلب الشهادات الطبية والوثائق الإدارية الصحية إلكترونياً</div>
+      </a>
+      <a href="#" class="digital-card reveal reveal-delay-2 ripple-container">
+        <div class="digital-icon" style="background:rgba(239,68,68,0.1);">
+          <i class="fas fa-comment-alt" style="color:#EF4444;"></i>
+        </div>
+        <div class="digital-title">تقديم شكاية</div>
+        <div class="digital-desc">تقديم الشكاوى والملاحظات حول جودة الخدمات الصحية</div>
+      </a>
+      <a href="#" class="digital-card reveal reveal-delay-3 ripple-container">
+        <div class="digital-icon" style="background:rgba(245,158,11,0.1);">
+          <i class="fas fa-syringe" style="color:#F59E0B;"></i>
+        </div>
+        <div class="digital-title">بطاقة التطعيم</div>
+        <div class="digital-desc">استشارة وتحميل سجل التطعيم الخاص بك</div>
+      </a>
+      <a href="#" class="digital-card reveal ripple-container">
+        <div class="digital-icon" style="background:rgba(139,92,246,0.1);">
+          <i class="fas fa-download" style="color:#8B5CF6;"></i>
+        </div>
+        <div class="digital-title">تحميل الوثائق</div>
+        <div class="digital-desc">نماذج ووثائق إدارية طبية قابلة للتحميل</div>
+      </a>
+      <a href="#" class="digital-card reveal reveal-delay-1 ripple-container">
+        <div class="digital-icon" style="background:rgba(6,182,212,0.1);">
+          <i class="fas fa-map-marked-alt" style="color:#06B6D4;"></i>
+        </div>
+        <div class="digital-title">الخريطة الصحية</div>
+        <div class="digital-desc">ابحث عن أقرب مرفق صحي في إقليم كلميم</div>
+      </a>
+      <a href="#" class="digital-card reveal reveal-delay-2 ripple-container">
+        <div class="digital-icon" style="background:rgba(16,185,129,0.1);">
+          <i class="fas fa-shield-alt" style="color:#10B981;"></i>
+        </div>
+        <div class="digital-title">AMO-Tadamon</div>
+        <div class="digital-desc">خدمات التأمين الصحي الإلزامي وراميد والتغطية الشاملة</div>
+      </a>
+      <a href="#" class="digital-card reveal reveal-delay-3 ripple-container">
+        <div class="digital-icon" style="background:rgba(0,87,184,0.1);">
+          <i class="fas fa-chart-pie" style="color:#0057B8;"></i>
+        </div>
+        <div class="digital-title">المؤشرات الصحية</div>
+        <div class="digital-desc">الإحصاءات والبيانات الصحية لإقليم كلميم</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     GALLERY
+     ============================================================ -->
+<section id="gallery" class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge"><i class="fas fa-images"></i> معرض الصور</div>
+      <h2 class="section-title">معرض <span>الأنشطة</span></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="gallery-filter">
+      <button class="gallery-btn active" onclick="filterGallery('all', this)">الكل</button>
+      <button class="gallery-btn" onclick="filterGallery('campaign', this)">الحملات</button>
+      <button class="gallery-btn" onclick="filterGallery('hospital', this)">المستشفيات</button>
+      <button class="gallery-btn" onclick="filterGallery('event', this)">الفعاليات</button>
+    </div>
+    <div class="gallery-grid" id="gallery-grid">
+      <div class="gallery-item reveal" data-cat="campaign" onclick="openLightbox('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1200')">
+        <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600" alt="حملة تطعيم" loading="lazy">
+        <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+      </div>
+      <div class="gallery-item reveal reveal-delay-1" data-cat="hospital" onclick="openLightbox('https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?w=1200')">
+        <img src="https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?w=600" alt="مستشفى" loading="lazy">
+        <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+      </div>
+      <div class="gallery-item reveal reveal-delay-2" data-cat="event" onclick="openLightbox('https://images.unsplash.com/photo-1504813184591-01572f98c85f?w=1200')">
+        <img src="https://images.unsplash.com/photo-1504813184591-01572f98c85f?w=600" alt="فعالية صحية" loading="lazy">
+        <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+      </div>
+      <div class="gallery-item reveal reveal-delay-3" data-cat="campaign" onclick="openLightbox('https://images.unsplash.com/photo-1581056771107-24ca5f033842?w=1200')">
+        <img src="https://images.unsplash.com/photo-1581056771107-24ca5f033842?w=600" alt="حملة طبية" loading="lazy">
+        <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+      </div>
+      <div class="gallery-item reveal" data-cat="hospital" onclick="openLightbox('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1200')">
+        <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=600" alt="رعاية طبية" loading="lazy">
+        <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+      </div>
+      <div class="gallery-item reveal reveal-delay-1" data-cat="event" onclick="openLightbox('https://images.unsplash.com/photo-1551190822-a9333d879b1f?w=1200')">
+        <img src="https://images.unsplash.com/photo-1551190822-a9333d879b1f?w=600" alt="تدريب طبي" loading="lazy">
+        <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TIMELINE
+     ============================================================ -->
+<section id="history" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge"><i class="fas fa-history"></i> المسار التاريخي</div>
+      <h2 class="section-title">محطات <span>بارزة</span></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content" style="grid-column:1;">
+          <div class="timeline-year">🕰️ تأسيس المندوبية</div>
+          <div class="timeline-title">إنشاء المندوبية الإقليمية للصحة بكلميم</div>
+          <div class="timeline-desc">إنشاء الهياكل الصحية الأساسية وتأطير المنظومة الصحية بالإقليم</div>
+        </div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content" style="grid-column:2;">
+          <div class="timeline-year">🏥 2010</div>
+          <div class="timeline-title">تطوير شبكة المراكز الصحية</div>
+          <div class="timeline-desc">توسيع شبكة مراكز الصحة القروية وتعزيز خدمات الصحة الأولية</div>
+        </div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content" style="grid-column:1;">
+          <div class="timeline-year">💊 2016</div>
+          <div class="timeline-title">إطلاق نظام راميد</div>
+          <div class="timeline-desc">تطبيق نظام المساعدة الطبية RAMED لتغطية الفئات المعوزة بالإقليم</div>
+        </div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content" style="grid-column:2;">
+          <div class="timeline-year">🌍 2021</div>
+          <div class="timeline-title">الاستجابة لجائحة كوفيد-19</div>
+          <div class="timeline-desc">تعبئة واسعة للموارد الصحية لمواجهة الجائحة وإطلاق حملات التلقيح</div>
+        </div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content" style="grid-column:1;">
+          <div class="timeline-year">🏗️ 2024</div>
+          <div class="timeline-title">بناء المستشفى الجهوي الجديد</div>
+          <div class="timeline-desc">انطلاق أشغال بناء المركز الاستشفائي الجهوي الجديد بكلميم ذي الطاقة الاستيعابية 300 سرير</div>
+        </div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content" style="grid-column:2;">
+          <div class="timeline-year">🌟 2025</div>
+          <div class="timeline-title">التغطية الصحية الشاملة AMO-Tadamon</div>
+          <div class="timeline-desc">تعميم التغطية الصحية الإلزامية على جميع المواطنين في إطار الإصلاح الملكي الشامل</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     EMERGENCY NUMBERS
+     ============================================================ -->
+<section id="emergency">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge" style="background:rgba(255,255,255,0.15);color:white;border-color:rgba(255,255,255,0.3);">
+        <i class="fas fa-exclamation-triangle"></i> أرقام الطوارئ
+      </div>
+      <h2 class="section-title" style="color:white;">أرقام الطوارئ <span style="color:rgba(255,255,255,0.8);">والإسعاف</span></h2>
+      <div class="divider" style="background:rgba(255,255,255,0.4);"></div>
+    </div>
+    <div class="emergency-grid">
+      <a href="tel:15" class="emerg-card">
+        <span class="emerg-icon">🚑</span>
+        <span class="emerg-num">15</span>
+        <span class="emerg-label">الإسعاف - SAMU</span>
+      </a>
+      <a href="tel:141" class="emerg-card">
+        <span class="emerg-icon">🏥</span>
+        <span class="emerg-num">141</span>
+        <span class="emerg-label">المساعدة الطبية الوطنية</span>
+      </a>
+      <a href="tel:19" class="emerg-card">
+        <span class="emerg-icon">👮</span>
+        <span class="emerg-num">19</span>
+        <span class="emerg-label">الشرطة - Police</span>
+      </a>
+      <a href="tel:177" class="emerg-card">
+        <span class="emerg-icon">🚒</span>
+        <span class="emerg-num">177</span>
+        <span class="emerg-label">الحماية المدنية - Pompiers</span>
+      </a>
+      <a href="tel:05288721030" class="emerg-card">
+        <span class="emerg-icon">🏨</span>
+        <span class="emerg-num" style="font-size:1.5rem;">0528 87 21 03</span>
+        <span class="emerg-label">المستشفى الجهوي كلميم</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     DOWNLOADS
+     ============================================================ -->
+<section id="downloads" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge"><i class="fas fa-download"></i> التحميلات</div>
+      <h2 class="section-title">الوثائق والنماذج <span>القابلة للتحميل</span></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="downloads-grid">
+      <a href="#" class="download-item reveal" onclick="showNotification('جاري تحميل الملف...')">
+        <div class="download-icon dl-pdf"><i class="fas fa-file-pdf"></i></div>
+        <div class="download-info">
+          <h4>نموذج طلب موعد طبي</h4>
+          <p>PDF - 145 KB</p>
+        </div>
+        <span class="download-btn"><i class="fas fa-download"></i> تحميل</span>
+      </a>
+      <a href="#" class="download-item reveal reveal-delay-1" onclick="showNotification('جاري تحميل الملف...')">
+        <div class="download-icon dl-word"><i class="fas fa-file-word"></i></div>
+        <div class="download-info">
+          <h4>نموذج تقديم شكاية</h4>
+          <p>DOC - 89 KB</p>
+        </div>
+        <span class="download-btn"><i class="fas fa-download"></i> تحميل</span>
+      </a>
+      <a href="#" class="download-item reveal reveal-delay-2" onclick="showNotification('جاري تحميل الملف...')">
+        <div class="download-icon dl-pdf"><i class="fas fa-file-pdf"></i></div>
+        <div class="download-info">
+          <h4>دليل الخدمات الصحية</h4>
+          <p>PDF - 2.3 MB</p>
+        </div>
+        <span class="download-btn"><i class="fas fa-download"></i> تحميل</span>
+      </a>
+      <a href="#" class="download-item reveal reveal-delay-3" onclick="showNotification('جاري تحميل الملف...')">
+        <div class="download-icon dl-xls"><i class="fas fa-file-excel"></i></div>
+        <div class="download-info">
+          <h4>التقرير الصحي السنوي 2024</h4>
+          <p>XLS - 1.8 MB</p>
+        </div>
+        <span class="download-btn"><i class="fas fa-download"></i> تحميل</span>
+      </a>
+      <a href="#" class="download-item reveal" onclick="showNotification('جاري تحميل الملف...')">
+        <div class="download-icon dl-pdf"><i class="fas fa-file-pdf"></i></div>
+        <div class="download-info">
+          <h4>برنامج التطعيم الوطني</h4>
+          <p>PDF - 320 KB</p>
+        </div>
+        <span class="download-btn"><i class="fas fa-download"></i> تحميل</span>
+      </a>
+      <a href="#" class="download-item reveal reveal-delay-1" onclick="showNotification('جاري تحميل الملف...')">
+        <div class="download-icon dl-word"><i class="fas fa-file-word"></i></div>
+        <div class="download-info">
+          <h4>نموذج بطاقة المعلومات الصحية</h4>
+          <p>DOC - 124 KB</p>
+        </div>
+        <span class="download-btn"><i class="fas fa-download"></i> تحميل</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FAQ
+     ============================================================ -->
+<section id="faq" class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge"><i class="fas fa-question-circle"></i> الأسئلة الشائعة</div>
+      <h2 class="section-title">أسئلة <span>متكررة</span></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="faq-list" id="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          كيف أحجز موعداً طبياً في المستشفى الجهوي كلميم؟
+          <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="faq-a">يمكنكم حجز موعد طبي عبر الاتصال بالمستشفى الجهوي على الرقم 0528 87 21 03، أو بالتوجه مباشرة إلى مصلحة الاستقبال خلال ساعات العمل (8:00 - 16:00)، أو عبر الخدمة الرقمية المتاحة على موقعنا الإلكتروني.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          ما هي الوثائق اللازمة للاستفادة من خدمات AMO-Tadamon؟
+          <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="faq-a">للاستفادة من التغطية الصحية الإلزامية AMO-Tadamon تحتاج إلى: بطاقة التعريف الوطنية، وثيقة التسجيل في نظام AMO أو Tadamon، والوثائق الطبية المطلوبة. راجع أقرب مركز صحي للتفاصيل الكاملة.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          ما هو جدول التطعيم الوطني للأطفال؟
+          <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="faq-a">يشمل البرنامج الوطني للتطعيم: BCG عند الولادة، التطعيم الخماسي (DTC-HepB-Hib) في الشهر 2، 3، 4 وجرعة تنشيطية في الشهر 18، وتطعيمات ضد الحصبة والحصبة الألمانية والنكاف وغيرها. استفسر في مركزك الصحي عن الجدول الكامل.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          كيف أتقدم بشكاية تتعلق بخدمات صحية؟
+          <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="faq-a">يمكنكم تقديم شكاياتكم عبر: الخدمة الرقمية على موقعنا (نموذج الشكايات)، أو بإرسال مراسلة مكتوبة إلى مقر المندوبية الإقليمية للصحة بكلميم، أو بالاتصال بنا مباشرة. يُعالَج كل طلب في أقرب الآجال.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          أين يقع مقر المندوبية الإقليمية للصحة بكلميم؟
+          <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="faq-a">يقع مقر المندوبية الإقليمية للصحة والحماية الاجتماعية بإقليم كلميم في شارع محمد الخامس، كلميم، المغرب. ساعات العمل: من الإثنين إلى الجمعة 8:30 - 16:30.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          ما الأوقات التي تعمل فيها مراكز الصحة بالإقليم؟
+          <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="faq-a">تعمل مراكز الصحة الحضرية بشكل عام من 8:00 إلى 17:00 طوال أيام الأسبوع ما عدا الأحد. أما المستشفى الجهوي فيعمل 24 ساعة في اليوم طوال أيام الأسبوع لاستقبال الحالات الطارئة.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PARTNERS
+     ============================================================ -->
+<section class="section" style="padding:3rem 0;">
+  <div class="container">
+    <div class="section-header" style="margin-bottom:2rem;">
+      <div class="section-badge"><i class="fas fa-handshake"></i> شركاؤنا</div>
+      <h2 class="section-title">شركاؤنا <span>الاستراتيجيون</span></h2>
+    </div>
+    <div class="partners-track">
+      <div class="partners-scroll">
+        <div class="partner-item"><i class="fas fa-heartbeat"></i> وزارة الصحة والحماية الاجتماعية</div>
+        <div class="partner-item"><i class="fas fa-globe"></i> منظمة الصحة العالمية OMS</div>
+        <div class="partner-item"><i class="fas fa-child"></i> اليونيسف UNICEF</div>
+        <div class="partner-item"><i class="fas fa-hospital"></i> المركز الاستشفائي الجهوي</div>
+        <div class="partner-item"><i class="fas fa-university"></i> عمالة إقليم كلميم</div>
+        <div class="partner-item"><i class="fas fa-building"></i> الوكالة الحضرية</div>
+        <div class="partner-item"><i class="fas fa-users"></i> جمعيات المجتمع المدني</div>
+        <div class="partner-item"><i class="fas fa-flask"></i> المعهد الوطني للنظافة</div>
+        <!-- Duplicate for infinite scroll -->
+        <div class="partner-item"><i class="fas fa-heartbeat"></i> وزارة الصحة والحماية الاجتماعية</div>
+        <div class="partner-item"><i class="fas fa-globe"></i> منظمة الصحة العالمية OMS</div>
+        <div class="partner-item"><i class="fas fa-child"></i> اليونيسف UNICEF</div>
+        <div class="partner-item"><i class="fas fa-hospital"></i> المركز الاستشفائي الجهوي</div>
+        <div class="partner-item"><i class="fas fa-university"></i> عمالة إقليم كلميم</div>
+        <div class="partner-item"><i class="fas fa-building"></i> الوكالة الحضرية</div>
+        <div class="partner-item"><i class="fas fa-users"></i> جمعيات المجتمع المدني</div>
+        <div class="partner-item"><i class="fas fa-flask"></i> المعهد الوطني للنظافة</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CONTACT
+     ============================================================ -->
+<section id="contact" class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge"><i class="fas fa-envelope"></i> اتصل بنا</div>
+      <h2 class="section-title">تواصل <span>معنا</span></h2>
+      <div class="divider"></div>
+      <p class="section-desc">نحن هنا للإجابة على استفساراتكم وتلقي ملاحظاتكم</p>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <div class="contact-info-cards">
+          <div class="contact-card reveal">
+            <div class="contact-card-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div>
+              <div class="contact-card-label">العنوان / Adresse</div>
+              <div class="contact-card-value">المندوبية الإقليمية للصحة والحماية الاجتماعية، شارع محمد الخامس، كلميم، المغرب</div>
+            </div>
+          </div>
+          <div class="contact-card reveal">
+            <div class="contact-card-icon"><i class="fas fa-phone-alt"></i></div>
+            <div>
+              <div class="contact-card-label">الهاتف / Téléphone</div>
+              <div class="contact-card-value">0528 87 24 23 · 0528 87 21 03</div>
+            </div>
+          </div>
+          <div class="contact-card reveal">
+            <div class="contact-card-icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <div class="contact-card-label">البريد الإلكتروني / Email</div>
+              <div class="contact-card-value">delegation.sante.guelmim@sante.gov.ma</div>
+            </div>
+          </div>
+          <div class="contact-card reveal">
+            <div class="contact-card-icon"><i class="fas fa-clock"></i></div>
+            <div>
+              <div class="contact-card-label">ساعات العمل / Horaires</div>
+              <div class="contact-card-value">الاثنين – الجمعة: 8:30 – 16:30</div>
+            </div>
+          </div>
+          <div class="contact-card reveal">
+            <div class="contact-card-icon"><i class="fas fa-fax"></i></div>
+            <div>
+              <div class="contact-card-label">الفاكس / Fax</div>
+              <div class="contact-card-value">0528 87 XX XX</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form reveal">
+        <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:1.5rem;color:var(--gray-900);">
+          <i class="fas fa-paper-plane" style="color:var(--primary);margin-left:0.5rem;"></i>
+          أرسل لنا رسالة
+        </h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">الاسم الكامل</label>
+            <input class="form-input" type="text" placeholder="أدخل اسمك الكامل">
+          </div>
+          <div class="form-group">
+            <label class="form-label">الهاتف</label>
+            <input class="form-input" type="tel" placeholder="0600 000 000" dir="ltr">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">البريد الإلكتروني</label>
+          <input class="form-input" type="email" placeholder="email@exemple.com" dir="ltr">
+        </div>
+        <div class="form-group">
+          <label class="form-label">نوع الطلب</label>
+          <select class="form-select">
+            <option value="">اختر نوع الطلب</option>
+            <option>استفسار عام</option>
+            <option>حجز موعد</option>
+            <option>تقديم شكاية</option>
+            <option>طلب وثيقة</option>
+            <option>اقتراح وملاحظة</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">الرسالة</label>
+          <textarea class="form-textarea" placeholder="اكتب رسالتك هنا..."></textarea>
+        </div>
+        <button class="btn-submit ripple-container" onclick="submitForm(event)">
+          <i class="fas fa-paper-plane"></i>
+          إرسال الرسالة
+        </button>
+      </div>
+    </div>
+
+    <!-- MAP -->
+    <div class="map-container reveal">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3415.7!2d-10.0573!3d28.9870!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xdb7bcfb59e09e8d%3A0x7daa8cf38e42e20f!2sGuelmim%2C%20Morocco!5e0!3m2!1sfr!2sma!4v1"
+        allowfullscreen="" loading="lazy" title="موقع المندوبية الإقليمية للصحة كلميم">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="footer-logo-icon"><i class="fas fa-heartbeat"></i></div>
+          <div class="footer-logo-text">المندوبية الإقليمية للصحة<br>والحماية الاجتماعية - كلميم</div>
+        </div>
+        <p class="footer-desc">
+          نعمل على تعزيز الصحة العامة وتقديم خدمات صحية متميزة لجميع ساكنة إقليم كلميم، في إطار التوجهات الاستراتيجية للمملكة المغربية.
+        </p>
+        <div class="footer-social">
+          <a href="#" class="social-btn" title="فيسبوك"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-btn" title="تويتر"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-btn" title="يوتيوب"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="social-btn" title="إنستغرام"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>روابط سريعة</h4>
+        <ul class="footer-links">
+          <li><a href="#about">عن المندوبية</a></li>
+          <li><a href="#departments">الأقسام والمصالح</a></li>
+          <li><a href="#institutions">المؤسسات الصحية</a></li>
+          <li><a href="#programs">البرامج الصحية</a></li>
+          <li><a href="#news">الأخبار والفعاليات</a></li>
+          <li><a href="#orgchart">الهيكل التنظيمي</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>الخدمات الإلكترونية</h4>
+        <ul class="footer-links">
+          <li><a href="#digital">حجز موعد طبي</a></li>
+          <li><a href="#digital">تقديم شكاية</a></li>
+          <li><a href="#downloads">تحميل وثائق</a></li>
+          <li><a href="#digital">شهادة طبية</a></li>
+          <li><a href="#digital">AMO-Tadamon</a></li>
+          <li><a href="#faq">الأسئلة الشائعة</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>روابط مفيدة</h4>
+        <ul class="footer-links">
+          <li><a href="https://www.sante.gov.ma" target="_blank" rel="noopener">وزارة الصحة</a></li>
+          <li><a href="https://www.who.int/ar" target="_blank" rel="noopener">منظمة الصحة العالمية</a></li>
+          <li><a href="https://www.guelmim.ma" target="_blank" rel="noopener">موقع إقليم كلميم</a></li>
+          <li><a href="#" target="_blank" rel="noopener">المستشفى الجهوي كلميم</a></li>
+          <li><a href="#" target="_blank" rel="noopener">الاستشارة القانونية</a></li>
+          <li><a href="#contact">اتصل بنا</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-ministry">
+        <i class="fas fa-heartbeat" style="color:var(--primary);"></i>
+        <span>© 2024 المندوبية الإقليمية للصحة والحماية الاجتماعية - إقليم كلميم · جميع الحقوق محفوظة</span>
+      </div>
+      <div>
+        <a href="#">سياسة الخصوصية</a> ·
+        <a href="#">شروط الاستخدام</a> ·
+        <a href="#">إمكانية الوصول</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- BACK TO TOP -->
+<button id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="العودة للأعلى">
+  <i class="fas fa-arrow-up"></i>
+</button>
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>
+/* ============================================================
+   PAGE LOADER
+   ============================================================ */
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hidden');
+  }, 2200);
+});
+
+/* ============================================================
+   SCROLL PROGRESS
+   ============================================================ */
+window.addEventListener('scroll', () => {
+  const el = document.getElementById('scroll-progress');
+  const scrolled = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight);
+  el.style.transform = `scaleX(${scrolled})`;
+
+  // Navbar
+  const nav = document.getElementById('navbar');
+  if (window.scrollY > 60) nav.classList.add('scrolled');
+  else nav.classList.remove('scrolled');
+
+  // Back to top
+  const btt = document.getElementById('back-to-top');
+  if (window.scrollY > 400) btt.classList.add('visible');
+  else btt.classList.remove('visible');
+
+  // Reveal animations
+  revealOnScroll();
+});
+
+/* ============================================================
+   REVEAL ON SCROLL
+   ============================================================ */
+function revealOnScroll() {
+  document.querySelectorAll('.reveal').forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight - 80) el.classList.add('visible');
+  });
+}
+revealOnScroll();
+
+/* ============================================================
+   CUSTOM CURSOR
+   ============================================================ */
+const cursor = document.getElementById('cursor');
+const follower = document.getElementById('cursor-follower');
+let mx = 0, my = 0, fx = 0, fy = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx - 6 + 'px';
+  cursor.style.top = my - 6 + 'px';
+});
+
+(function animateCursor() {
+  fx += (mx - fx) * 0.12;
+  fy += (my - fy) * 0.12;
+  follower.style.left = fx - 18 + 'px';
+  follower.style.top = fy - 18 + 'px';
+  requestAnimationFrame(animateCursor);
+})();
+
+document.querySelectorAll('a,button,.gallery-item,.dept-card,.inst-card,.prog-card').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.transform = 'scale(2)';
+    follower.style.transform = 'scale(1.5)';
+    follower.style.opacity = '0.8';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.transform = 'scale(1)';
+    follower.style.transform = 'scale(1)';
+    follower.style.opacity = '0.4';
+  });
+});
+
+/* ============================================================
+   DARK MODE
+   ============================================================ */
+const darkBtn = document.getElementById('dark-mode-btn');
+let isDark = localStorage.getItem('theme') === 'dark';
+if (isDark) applyDark();
+
+darkBtn.addEventListener('click', () => {
+  isDark = !isDark;
+  if (isDark) { applyDark(); localStorage.setItem('theme','dark'); }
+  else { removeDark(); localStorage.setItem('theme','light'); }
+});
+
+function applyDark() {
+  document.documentElement.setAttribute('data-theme','dark');
+  darkBtn.innerHTML = '<i class="fas fa-sun"></i>';
+}
+function removeDark() {
+  document.documentElement.removeAttribute('data-theme');
+  darkBtn.innerHTML = '<i class="fas fa-moon"></i>';
+}
+
+/* ============================================================
+   LANGUAGE SWITCH (AR / FR)
+   ============================================================ */
+const langBtn = document.getElementById('lang-btn');
+let isAr = true;
+const translations = {
+  hero_title: { ar: 'المندوبية الإقليمية للصحة', fr: 'Délégation Provinciale de la Santé' },
+  typing: { ar: 'إقليم كلميم', fr: 'Province de Guelmim' }
+};
+
+langBtn.addEventListener('click', () => {
+  isAr = !isAr;
+  langBtn.textContent = isAr ? 'FR' : 'AR';
+  document.documentElement.lang = isAr ? 'ar' : 'fr';
+  document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+  showNotification(isAr ? 'تم التبديل إلى العربية' : 'Basculé vers le français');
+});
+
+/* ============================================================
+   SEARCH
+   ============================================================ */
+document.getElementById('search-btn').addEventListener('click', () => {
+  document.getElementById('search-overlay').classList.add('open');
+  setTimeout(() => document.querySelector('#search-overlay input').focus(), 300);
+});
+document.getElementById('search-overlay-close').addEventListener('click', () => {
+  document.getElementById('search-overlay').classList.remove('open');
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') document.getElementById('search-overlay').classList.remove('open');
+});
+
+/* ============================================================
+   MOBILE NAV
+   ============================================================ */
+function toggleMobileNav() {
+  document.getElementById('mobile-nav').classList.toggle('open');
+}
+function closeMobileNav() {
+  document.getElementById('mobile-nav').classList.remove('open');
+}
+
+/* ============================================================
+   TYPING EFFECT
+   ============================================================ */
+const phrases = ['إقليم كلميم', 'Province de Guelmim', 'صحتكم أولويتنا', 'Votre Santé, Notre Priorité'];
+let phraseIdx = 0, charIdx = 0, deleting = false;
+const typingEl = document.getElementById('typing-el');
+
+function typeEffect() {
+  const current = phrases[phraseIdx];
+  if (!deleting) {
+    typingEl.textContent = current.substring(0, charIdx + 1);
+    charIdx++;
+    if (charIdx === current.length) { deleting = true; setTimeout(typeEffect, 2000); return; }
+  } else {
+    typingEl.textContent = current.substring(0, charIdx - 1);
+    charIdx--;
+    if (charIdx === 0) { deleting = false; phraseIdx = (phraseIdx + 1) % phrases.length; }
+  }
+  setTimeout(typeEffect, deleting ? 60 : 100);
+}
+setTimeout(typeEffect, 3000);
+
+/* ============================================================
+   COUNTER ANIMATION
+   ============================================================ */
+function animateCounters() {
+  document.querySelectorAll('[data-count]').forEach(el => {
+    const target = parseInt(el.getAttribute('data-count'));
+    let current = 0;
+    const step = target / 60;
+    const timer = setInterval(() => {
+      current += step;
+      if (current >= target) { el.textContent = target; clearInterval(timer); return; }
+      el.textContent = Math.floor(current);
+    }, 30);
+  });
+}
+
+// Trigger when stats section is visible
+const statsObs = new IntersectionObserver((entries) => {
+  if (entries[0].isIntersecting) { animateCounters(); statsObs.disconnect(); }
+}, { threshold: 0.3 });
+const statsEl = document.getElementById('stats');
+if (statsEl) statsObs.observe(statsEl);
+
+/* ============================================================
+   GALLERY FILTER
+   ============================================================ */
+function filterGallery(cat, btn) {
+  document.querySelectorAll('.gallery-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.gallery-item').forEach(item => {
+    if (cat === 'all' || item.dataset.cat === cat) {
+      item.style.display = '';
+    } else {
+      item.style.display = 'none';
+    }
+  });
+}
+
+/* ============================================================
+   INSTITUTION FILTER
+   ============================================================ */
+function filterInst(cat, btn) {
+  document.querySelectorAll('.inst-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.inst-card').forEach(item => {
+    if (cat === 'all' || item.dataset.cat === cat) {
+      item.style.display = '';
+    } else {
+      item.style.display = 'none';
+    }
+  });
+}
+
+/* ============================================================
+   LIGHTBOX
+   ============================================================ */
+function openLightbox(src) {
+  document.getElementById('lightbox-img').src = src;
+  document.getElementById('lightbox').classList.add('open');
+}
+document.getElementById('lightbox-close').addEventListener('click', () => {
+  document.getElementById('lightbox').classList.remove('open');
+});
+document.getElementById('lightbox').addEventListener('click', e => {
+  if (e.target === document.getElementById('lightbox'))
+    document.getElementById('lightbox').classList.remove('open');
+});
+
+/* ============================================================
+   FAQ ACCORDION
+   ============================================================ */
+function toggleFaq(btn) {
+  const item = btn.parentElement;
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+/* ============================================================
+   NOTIFICATION
+   ============================================================ */
+function showNotification(msg) {
+  const notif = document.getElementById('notification');
+  document.getElementById('notif-msg').textContent = msg;
+  notif.classList.add('show');
+  setTimeout(() => notif.classList.remove('show'), 3000);
+}
+
+/* ============================================================
+   RIPPLE EFFECT
+   ============================================================ */
+document.querySelectorAll('.ripple-container').forEach(el => {
+  el.addEventListener('click', function(e) {
+    const rect = this.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const ripple = document.createElement('span');
+    ripple.classList.add('ripple');
+    ripple.style.width = ripple.style.height = Math.max(rect.width, rect.height) + 'px';
+    ripple.style.left = x - Math.max(rect.width, rect.height) / 2 + 'px';
+    ripple.style.top = y - Math.max(rect.width, rect.height) / 2 + 'px';
+    this.appendChild(ripple);
+    setTimeout(() => ripple.remove(), 600);
+  });
+});
+
+/* ============================================================
+   FORM SUBMIT
+   ============================================================ */
+function submitForm(e) {
+  e.preventDefault();
+  showNotification('تم إرسال رسالتك بنجاح! سنتواصل معك قريباً ✓');
+}
+
+/* ============================================================
+   SMOOTH SCROLL
+   ============================================================ */
+function scrollToSection(id) {
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+}
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+  });
+});
+
+/* ============================================================
+   PARTICLES CANVAS
+   ============================================================ */
+(function initParticles() {
+  const canvas = document.getElementById('particles-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [];
+
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = document.getElementById('hero').offsetHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  function Particle() {
+    this.reset();
+  }
+  Particle.prototype.reset = function() {
+    this.x = Math.random() * W;
+    this.y = Math.random() * H;
+    this.r = Math.random() * 1.5 + 0.5;
+    this.vx = (Math.random() - 0.5) * 0.4;
+    this.vy = (Math.random() - 0.5) * 0.4;
+    this.alpha = Math.random() * 0.4 + 0.1;
+  };
+  Particle.prototype.update = function() {
+    this.x += this.vx;
+    this.y += this.vy;
+    if (this.x < 0 || this.x > W || this.y < 0 || this.y > H) this.reset();
+  };
+
+  for (let i = 0; i < 80; i++) particles.push(new Particle());
+
+  function drawLines() {
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 100) {
+          ctx.beginPath();
+          ctx.strokeStyle = `rgba(56,189,248,${0.08 * (1 - dist / 100)})`;
+          ctx.lineWidth = 0.5;
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.stroke();
+        }
+      }
+    }
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, W, H);
+    particles.forEach(p => {
+      p.update();
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(56,189,248,${p.alpha})`;
+      ctx.fill();
+    });
+    drawLines();
+    requestAnimationFrame(animate);
+  }
+  animate();
+})();
+
+/* ============================================================
+   HERO COUNTER (on hero section load)
+   ============================================================ */
+const heroObs = new IntersectionObserver((entries) => {
+  if (entries[0].isIntersecting) {
+    document.querySelectorAll('.hero-stat-num').forEach(el => {
+      const target = parseInt(el.getAttribute('data-count'));
+      if (!target) return;
+      let cur = 0;
+      const step = target / 50;
+      const t = setInterval(() => {
+        cur += step;
+        if (cur >= target) { el.textContent = target; clearInterval(t); return; }
+        el.textContent = Math.floor(cur);
+      }, 40);
+    });
+    heroObs.disconnect();
+  }
+}, { threshold: 0.5 });
+heroObs.observe(document.getElementById('hero'));
+
+/* ============================================================
+   ACTIVE NAV HIGHLIGHT ON SCROLL
+   ============================================================ */
+const sections = document.querySelectorAll('section[id], div[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 200) current = s.id;
+  });
+  navLinks.forEach(a => {
+    a.classList.remove('active');
+    if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+  });
+}, { passive: true });
+
+console.log('%c🏥 المندوبية الإقليمية للصحة والحماية الاجتماعية - كلميم', 'color:#0057B8;font-size:1.1rem;font-weight:bold;');
+console.log('%cDelégation Provinciale de la Santé et de la Protection Sociale - Guelmim', 'color:#38BDF8;font-size:0.9rem;');
+</script>
+</body>
+</html>
